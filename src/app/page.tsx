@@ -13,9 +13,9 @@ const tiles = [
 ];
 
 const photos = [
-  { src: "/photos/club-group.jpg", alt: "Four friends stretching together on the mat", caption: "bring the mates" },
-  { src: "/photos/maddi-reclining.jpg", alt: "Maddi on the mat with a hand weight", caption: "learn with Maddi" },
-  { src: "/photos/maddi-jump-full.jpg", alt: "Maddi jumping mid air, arms up", caption: "lucky to move" },
+  { src: "/photos/club-group-cream.jpg", alt: "Four friends stretching together on the mat", caption: "bring the mates" },
+  { src: "/photos/maddi-reclining-cream.jpg", alt: "Maddi on the mat with a hand weight", caption: "learn with Maddi" },
+  { src: "/photos/maddi-jump-cream.jpg", alt: "Maddi jumping mid air, arms up", caption: "lucky to move" },
 ];
 
 export default function Home() {
