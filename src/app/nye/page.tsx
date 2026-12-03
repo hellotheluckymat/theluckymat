@@ -98,14 +98,15 @@ export default async function Nye({ searchParams }: { searchParams: Promise<{ co
             <dt>When</dt>
             <dd>{NYE.dateLabel}{NYE.time ? ` · ${NYE.time}` : " · time drops to the waitlist first"}</dd>
             <dt>Where</dt>
-            <dd>{NYE.place ?? "Drops to the waitlist first"}</dd>
+            <dd>{NYE.place ?? "To be announced. Waitlist hears first"}</dd>
             <dt>Mats</dt>
             <dd>{NYE.capacity}, then it&apos;s sold out</dd>
           </dl>
           <ul>
-            <li>Mat Pilates with Maddi to close out the year</li>
+            <li>11 to 11:45am: 45 minutes of mat Pilates with Maddi</li>
+            <li>Then free coffee and matcha, and time to mingle</li>
+            <li>Gift bags from our sponsors for every mat</li>
             <li>Bring a mate, bring water, wear something you can move in</li>
-            <li>Then go home and get ready for the night</li>
           </ul>
           <p className={s.club}>
             The Lucky Mat is a Pilates social club and event brand. No studio, just good places to move.{" "}

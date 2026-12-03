@@ -8,10 +8,10 @@ export const NYE = {
   title: "Sweat out the year",
   dateLabel: "Thu 31 Dec",
   // Fill these in when they're locked. Tickets stay closed while price is null.
-  time: null as string | null, // e.g. "9:00am"
+  time: "11am to 12:30pm" as string | null,
   place: null as string | null, // e.g. "Altona foreshore"
   priceDollars: null as number | null, // e.g. 35
-  capacity: 20,
+  capacity: 30,
   // What joining the waitlist gets you. Shown on /nye.
   waitlistPerk: "Tickets drop to the waitlist first, with a code for half price.",
   maxPerOrder: 4,
@@ -35,7 +35,7 @@ export const nyeTicketsOpen = () =>
 
 export const nyeWaitlistOpen = () => Boolean(process.env.DATABASE_URL);
 
-// Ticket sales close when class starts (or at the end of the day if no time is set yet).
-export const nyeSalesClosed = (now = new Date()) => new Date(`${NYE.iso}T23:59:59+11:00`) < now;
+// Ticket sales close when class starts at 11am Melbourne time.
+export const nyeSalesClosed = (now = new Date()) => new Date(`${NYE.iso}T11:00:00+11:00`) < now;
 
 export const nyeWhen = () => [NYE.dateLabel, NYE.time].filter(Boolean).join(" · ");

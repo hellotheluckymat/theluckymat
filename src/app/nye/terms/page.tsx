@@ -10,7 +10,7 @@ export default function NyeTerms() {
       <p className="label">{NYE.title} · {NYE.dateLabel}</p>
       <h1 className="display" style={{ fontSize: "clamp(40px,7vw,72px)", marginTop: 12 }}>Ticket terms</h1>
       <ol style={{ marginTop: 24, paddingLeft: 20, display: "grid", gap: 10 }}>
-        <li>Your ticket covers one person for one 45 minute mat Pilates class with Maddi on {NYE.dateLabel}, at the time and place shown on the event page and in your confirmation.</li>
+        <li>Your ticket covers one person for one 45 minute mat Pilates class with Maddi on {NYE.dateLabel}, plus coffee or matcha and a gift bag after, at the time and place shown on the event page and in your confirmation.</li>
         <li>The price shown is the full price you pay. We&apos;re not registered for GST, so nothing is added at checkout.</li>
         <li>Classes are for adults, 18 and over.</li>
         <li>Arrive 10 minutes early. Late arrivals may miss the warm up.</li>
