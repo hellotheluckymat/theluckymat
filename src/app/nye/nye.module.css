@@ -1,8 +1,9 @@
-.poster{background:var(--red);color:var(--cream);border-bottom:2px solid var(--red);position:relative}
-.poster :global(.wrap){padding-top:48px;padding-bottom:44px}
-.poster :global(.label){color:var(--butter)}
-.poster h1{font-family:var(--f-sport);font-weight:900;font-stretch:100%;text-transform:lowercase;color:var(--cream);font-size:clamp(56px,10vw,132px);line-height:.88;margin:16px 0 10px;letter-spacing:-.02em;max-width:9em}
-.sub{font-size:clamp(22px,2.6vw,32px);margin:0;color:var(--ice)}
+.poster{background:var(--linen) url(/textures/nye-disco.jpg) center/cover no-repeat;color:var(--red);border-bottom:2px solid var(--red);position:relative}
+.poster :global(.wrap){padding-top:56px;padding-bottom:56px}
+.poster :global(.label){display:inline-block;background:var(--cream);color:var(--red);padding:6px 10px}
+.poster h1{font-family:var(--f-sport);font-weight:900;font-stretch:100%;text-transform:lowercase;color:var(--red);font-size:clamp(56px,10vw,132px);line-height:1.02;margin:16px 0 12px;letter-spacing:-.02em;max-width:9em}
+.poster h1 span{background:var(--cream);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.sub{display:block;width:fit-content;font-size:clamp(22px,2.6vw,32px);margin:0;color:var(--cream);background:var(--red);padding:2px 12px}
 .sticker{position:absolute;top:36px;right:var(--gutter);background:var(--ice);color:var(--red);border:2px solid var(--red);padding:14px 18px;text-align:center;transform:rotate(-4deg)}
 .sticker strong{display:block;font-family:var(--f-sport);font-stretch:62.5%;font-weight:900;font-size:40px;line-height:1;text-transform:uppercase}
 .sticker :global(.label){color:var(--red)}

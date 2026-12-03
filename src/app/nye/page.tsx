@@ -35,7 +35,7 @@ export default async function Nye({ searchParams }: { searchParams: Promise<{ co
       <section className={s.poster}>
         <div className="wrap">
           <p className="label">{NYE.dateLabel} · New Year&apos;s Eve</p>
-          <h1>sweat out the year</h1>
+          <h1><span>sweat out the year</span></h1>
           <p className={`italic ${s.sub}`}>our first ever class</p>
           <div className={s.sticker}>
             {showTickets && NYE.priceDollars !== null ? (

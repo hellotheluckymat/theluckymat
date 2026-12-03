@@ -25,3 +25,4 @@
 @media (max-width:760px){.rules{grid-template-columns:1fr}}
 .nyeStrip{background:var(--red);color:var(--cream)}
 .nyeStrip :global(.btn.ghost){border-color:var(--cream)}
+.launch{margin-top:12px;display:inline-block;background:var(--ice);color:var(--red);padding:4px 8px}

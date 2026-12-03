@@ -5,10 +5,10 @@ import { PARK_PRICE } from "@/lib/park";
 import s from "./home.module.css";
 
 const tiles = [
-  { href: "/hens", name: "Hens", price: offerBySlug("hens")!.from },
+  { href: "/hens", name: "Hens", price: offerBySlug("hens")!.from, launch: offerBySlug("hens")!.launch },
   { href: "/park", name: "Park", price: `$${PARK_PRICE.one} a class` },
   { href: "/private", name: "Private", price: offerBySlug("private")!.from },
-  { href: "/corporate", name: "Corporate", price: offerBySlug("corporate")!.from },
+  { href: "/corporate", name: "Corporate", price: offerBySlug("corporate")!.from, launch: offerBySlug("corporate")!.launch },
   { href: "/brands", name: "Brands", price: offerBySlug("brands")!.from },
 ];
 
@@ -48,6 +48,7 @@ export default function Home() {
             <Link key={t.href} href={t.href} className={s.tile}>
               <span className={`sport ${s.name}`}>{t.name}</span>
               <p className={`mono ${s.price}`}>{t.price}</p>
+              {"launch" in t && t.launch && <p className={`label ${s.launch}`}>{t.launch.replace("Launching ", "From ")}</p>}
             </Link>
           ))}
         </div>
