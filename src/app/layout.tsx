@@ -6,7 +6,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: { default: "The Lucky Mat · Pilates with Maddi", template: "%s · The Lucky Mat" },
   description:
-    "Mobile mat Pilates in Melbourne. Hens, workplaces, parks and launches. We bring the mats. Pilates in the Park, Sundays 8am from 6 Dec.",
+    "Mobile mat Pilates in Melbourne. Hens, workplaces, parks and launches. We bring the mats, you bring the mates.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -24,7 +24,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <Link className="navlink" href="/park">Park</Link>
               <Link className="navlink" href="/corporate">Corporate</Link>
               <Link className="navlink" href="/brands">Brands</Link>
-              <Link className="btn" href="/park">Book</Link>
+              <Link className="btn" href="/nye">Book</Link>
             </nav>
           </div>
         </header>

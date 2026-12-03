@@ -26,7 +26,7 @@ export default function Home() {
               You bring the crew.
             </p>
             <div className={s.actions}>
-              <Link className="btn" href="/park">Book a class</Link>
+              <Link className="btn" href="/nye">Book NYE</Link>
               <Link className="btn ghost" href="/hens">Plan an event</Link>
             </div>
           </div>
@@ -38,13 +38,6 @@ export default function Home() {
         <div className="wrap">
           <p className="label">Thu 31 Dec · Sweat out the year · Our first ever class</p>
           <Link className="btn ghost" href="/nye">Join the waitlist</Link>
-        </div>
-      </section>
-
-      <section className={s.strip}>
-        <div className="wrap">
-          <p className="label">Pilates in the Park · Sundays 8am from 6 Dec · ${PARK_PRICE.one}</p>
-          <Link className="btn" href="/park">Book</Link>
         </div>
       </section>
 
@@ -60,12 +53,8 @@ export default function Home() {
         </div>
         <div className={s.rules}>
           <div>
-            <p className="label">Class at 8</p>
-            <p>Coffee at 9. Every Sunday in the park from 6 Dec.</p>
-          </div>
-          <div>
             <p className="label">We bring the mats</p>
-            <p>You bring the gossip. Mats, music and Maddi, wherever you are.</p>
+            <p>You bring the mates. Mats, music and Maddi, wherever you are.</p>
           </div>
           <div>
             <p className="label">Members only</p>

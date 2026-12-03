@@ -3,7 +3,7 @@
 .poster :global(.label){color:var(--butter)}
 .poster h1{font-family:var(--f-sport);font-weight:900;font-stretch:100%;text-transform:lowercase;color:var(--cream);font-size:clamp(56px,10vw,132px);line-height:.88;margin:16px 0 10px;letter-spacing:-.02em;max-width:9em}
 .sub{font-size:clamp(22px,2.6vw,32px);margin:0;color:var(--ice)}
-.sticker{position:absolute;top:36px;right:var(--gutter);background:var(--butter);color:var(--red);border:2px solid var(--cream);padding:14px 18px;text-align:center;transform:rotate(-4deg)}
+.sticker{position:absolute;top:36px;right:var(--gutter);background:var(--ice);color:var(--red);border:2px solid var(--red);padding:14px 18px;text-align:center;transform:rotate(-4deg)}
 .sticker strong{display:block;font-family:var(--f-sport);font-stretch:62.5%;font-weight:900;font-size:40px;line-height:1;text-transform:uppercase}
 .sticker :global(.label){color:var(--red)}
 .strip{height:14px;background:var(--ice);border-bottom:2px solid var(--red)}
