@@ -24,6 +24,12 @@ export async function joinWaitlist(w: WaitlistEntry) {
       tickets = EXCLUDED.tickets, news_ok = nye_waitlist.news_ok OR EXCLUDED.news_ok, updated_at = now()`;
 }
 
+export async function onWaitlist(email: string): Promise<boolean> {
+  await ready();
+  const rows = (await sql()`SELECT 1 FROM nye_waitlist WHERE email = ${email} LIMIT 1`) as unknown[];
+  return rows.length > 0;
+}
+
 export type WaitlistRow = {
   name: string;
   email: string;

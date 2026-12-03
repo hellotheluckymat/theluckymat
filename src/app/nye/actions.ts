@@ -3,8 +3,8 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import type Stripe from "stripe";
-import { NYE, nyeSalesClosed, nyeTicketsOpen, nyeWaitlistOpen, nyeWhen } from "@/lib/nye";
-import { attachNyeSession, holdNyeTickets, joinWaitlist, markNyeCancelled } from "@/lib/nye-db";
+import { NYE, nyeSalePhase, nyeSalesClosed, nyeTicketsReady, nyeWaitlistOpen, nyeWhen } from "@/lib/nye";
+import { attachNyeSession, holdNyeTickets, joinWaitlist, markNyeCancelled, onWaitlist } from "@/lib/nye-db";
 import { stripe } from "@/lib/stripe";
 
 export type FormState = { error?: string; ok?: boolean };
@@ -48,7 +48,8 @@ async function findPromo(code: string): Promise<Stripe.PromotionCode | null> {
 }
 
 export async function startNyeCheckout(_prev: FormState, form: FormData): Promise<FormState> {
-  if (!nyeTicketsOpen() || nyeSalesClosed() || NYE.priceDollars === null)
+  const phase = nyeSalePhase();
+  if (!nyeTicketsReady() || phase === "before" || nyeSalesClosed() || NYE.priceDollars === null)
     return { error: "Tickets aren't on sale right now." };
 
   const qty = Math.min(NYE.maxPerOrder, Math.max(1, Number(form.get("qty")) || 1));
@@ -61,6 +62,8 @@ export async function startNyeCheckout(_prev: FormState, form: FormData): Promis
   if (!name || !isEmail(email) || !phone) return { error: "We need your name, email and mobile." };
   if (form.get("health") !== "yes") return { error: "Tick the health check to book." };
   if (form.get("terms") !== "yes") return { error: "Tick to agree to the ticket terms." };
+  if (phase === "waitlist" && !(await onWaitlist(email)))
+    return { error: "Until 5pm tickets are for the waitlist. Use the email you joined with, or come back at 5pm." };
 
   // A code typed on our form is checked here, so a typo shows before Stripe. No code means
   // the Stripe page still offers its own "Add promotion code" box.

@@ -1,6 +1,7 @@
 // Thu 31 Dec 2026 "Sweat out the year": our first class.
-// Waitlist opens Fri 4 Dec. Tickets go on sale once the details below are filled in
-// and NYE_TICKETS_OPEN=1 is set in Vercel.
+// Waitlist opens Fri 4 Dec. Tickets drop Mon 7 Dec: 9am to the waitlist only, 5pm to everyone.
+// Sales also need price and the recreational warning filled in below, plus DATABASE_URL and
+// STRIPE_SECRET_KEY. Set NYE_TICKETS_PAUSED=1 in Vercel to stop sales at any time.
 // Not GST registered, so never show "+ GST".
 
 export const NYE = {
@@ -10,10 +11,10 @@ export const NYE = {
   // Fill these in when they're locked. Tickets stay closed while price is null.
   time: "11am to 12:30pm" as string | null,
   place: null as string | null, // e.g. "Altona foreshore"
-  priceDollars: null as number | null, // e.g. 35
+  priceDollars: 40 as number | null, // Liam 3 Dec: $40 incl. class, coffee or matcha, gift bag ($20 with the waitlist code)
   capacity: 30,
   // What joining the waitlist gets you. Shown on /nye.
-  waitlistPerk: "Tickets drop to the waitlist first, with a code for half price.",
+  waitlistPerk: "Tickets drop Mon 7 Dec: 9am for the waitlist, 5pm for everyone else. The waitlist also gets a code for half price.",
   maxPerOrder: 4,
 };
 
@@ -27,10 +28,20 @@ export const NYE_CODE_TERMS =
 // Tickets stay closed while this is empty, so we never take money without it.
 export const RECREATIONAL_WARNING = "";
 
-export const nyeTicketsOpen = () =>
+// Melbourne time (AEDT, UTC+11).
+export const NYE_WAITLIST_SALE = new Date("2026-12-07T09:00:00+11:00");
+export const NYE_PUBLIC_SALE = new Date("2026-12-07T17:00:00+11:00");
+export const NYE_DROP_LABEL = "Mon 7 Dec · 9am waitlist · 5pm everyone";
+
+export type NyeSalePhase = "before" | "waitlist" | "public";
+export const nyeSalePhase = (now = new Date()): NyeSalePhase =>
+  now < NYE_WAITLIST_SALE ? "before" : now < NYE_PUBLIC_SALE ? "waitlist" : "public";
+
+// Everything needed to take money is in place (time windows are checked separately).
+export const nyeTicketsReady = () =>
   NYE.priceDollars !== null &&
   RECREATIONAL_WARNING.trim() !== "" &&
-  process.env.NYE_TICKETS_OPEN === "1" &&
+  process.env.NYE_TICKETS_PAUSED !== "1" &&
   Boolean(process.env.DATABASE_URL && process.env.STRIPE_SECRET_KEY);
 
 export const nyeWaitlistOpen = () => Boolean(process.env.DATABASE_URL);

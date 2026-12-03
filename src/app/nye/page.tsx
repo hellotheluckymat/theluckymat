@@ -1,7 +1,15 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { NYE, NYE_CODE_TERMS, RECREATIONAL_WARNING, nyeSalesClosed, nyeTicketsOpen, nyeWaitlistOpen } from "@/lib/nye";
+import {
+  NYE,
+  NYE_CODE_TERMS,
+  RECREATIONAL_WARNING,
+  nyeSalePhase,
+  nyeSalesClosed,
+  nyeTicketsReady,
+  nyeWaitlistOpen,
+} from "@/lib/nye";
 import { nyeTicketsLeft } from "@/lib/nye-db";
 import TicketForm from "./TicketForm";
 import WaitlistForm from "./WaitlistForm";
@@ -17,7 +25,8 @@ export const dynamic = "force-dynamic";
 
 export default async function Nye({ searchParams }: { searchParams: Promise<{ code?: string }> }) {
   const { code } = await searchParams;
-  const selling = nyeTicketsOpen() && !nyeSalesClosed();
+  const phase = nyeSalePhase();
+  const selling = nyeTicketsReady() && phase !== "before" && !nyeSalesClosed();
   let left: number | null = null;
   if (selling) {
     try {
@@ -49,7 +58,7 @@ export default async function Nye({ searchParams }: { searchParams: Promise<{ co
             ) : (
               <>
                 <strong>Waitlist</strong>
-                <span className="label">Open now</span>
+                <span className="label">Tickets Mon 7 Dec</span>
               </>
             )}
           </div>
@@ -63,7 +72,12 @@ export default async function Nye({ searchParams }: { searchParams: Promise<{ co
             <>
               <p className="label">Tickets</p>
               <h2 className="display">Grab your mat</h2>
-              <p className={s.lede}>{left} of {NYE.capacity} mats left. Once they&apos;re gone, they&apos;re gone.</p>
+              <p className={s.lede}>
+                {phase === "waitlist"
+                  ? "Waitlist only until 5pm. Use the email you joined with. "
+                  : ""}
+                {left} of {NYE.capacity} mats left. Once they&apos;re gone, they&apos;re gone.
+              </p>
               <TicketForm
                 price={NYE.priceDollars}
                 max={Math.min(NYE.maxPerOrder, left)}
@@ -108,6 +122,8 @@ export default async function Nye({ searchParams }: { searchParams: Promise<{ co
             <dd>{NYE.dateLabel}{NYE.time ? ` · ${NYE.time}` : " · time drops to the waitlist first"}</dd>
             <dt>Where</dt>
             <dd>{NYE.place ?? "To be announced. Waitlist hears first"}</dd>
+            <dt>Price</dt>
+            <dd>${NYE.priceDollars} · class, coffee or matcha, gift bag</dd>
             <dt>Mats</dt>
             <dd>{NYE.capacity}, then it&apos;s sold out</dd>
           </dl>
