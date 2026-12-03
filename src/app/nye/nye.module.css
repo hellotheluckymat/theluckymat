@@ -45,3 +45,4 @@
 .done p{margin:0 0 16px}
 .warning{white-space:pre-wrap;font-size:13px;line-height:1.45;border:2px solid var(--chocolate);background:var(--linen);padding:12px 14px;max-height:220px;overflow:auto}
 .side a,.form a{color:var(--red)}
+.photo{display:block;width:100%;height:auto;border:2px solid var(--red);margin-bottom:20px}

@@ -12,6 +12,12 @@ const tiles = [
   { href: "/brands", name: "Brands", price: offerBySlug("brands")!.from },
 ];
 
+const photos = [
+  { src: "/photos/club-group.jpg", alt: "Four friends stretching together on the mat", caption: "bring the mates" },
+  { src: "/photos/maddi-reclining.jpg", alt: "Maddi on the mat with a hand weight", caption: "learn with Maddi" },
+  { src: "/photos/maddi-jump.jpg", alt: "Maddi jumping mid air, arms up", caption: "lucky to move" },
+];
+
 export default function Home() {
   return (
     <>
@@ -38,6 +44,19 @@ export default function Home() {
         <div className="wrap">
           <p className="label">Thu 31 Dec · Sweat out the year · Our first ever class</p>
           <Link className="btn ghost" href="/nye">Join the waitlist</Link>
+        </div>
+      </section>
+
+      <section className={`wrap ${s.club}`}>
+        <p className="label">The Lucky Mat club</p>
+        <h2 className="display">Real people, real mats</h2>
+        <div className={s.photos}>
+          {photos.map((p) => (
+            <figure key={p.src} className={s.photo}>
+              <Image src={p.src} alt={p.alt} width={900} height={1125} sizes="(max-width: 760px) 100vw, 33vw" />
+              <figcaption className="italic">{p.caption}</figcaption>
+            </figure>
+          ))}
         </div>
       </section>
 

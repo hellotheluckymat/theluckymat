@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { NYE, NYE_CODE_TERMS, RECREATIONAL_WARNING, nyeSalesClosed, nyeTicketsOpen, nyeWaitlistOpen } from "@/lib/nye";
 import { nyeTicketsLeft } from "@/lib/nye-db";
@@ -92,6 +93,14 @@ export default async function Nye({ searchParams }: { searchParams: Promise<{ co
         </div>
 
         <aside className={s.side}>
+          <Image
+            className={s.photo}
+            src="/photos/maddi-jump.jpg"
+            alt="Maddi jumping mid air, arms up"
+            width={900}
+            height={1125}
+            sizes="(max-width: 860px) 100vw, 40vw"
+          />
           <p className="label">The night before the night</p>
           <h3>One last sweat for 2026</h3>
           <dl className={s.facts}>
