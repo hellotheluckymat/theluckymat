@@ -23,3 +23,5 @@
 .rules{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding-top:56px}
 .rules p{margin:8px 0 0}
 @media (max-width:760px){.rules{grid-template-columns:1fr}}
+.nyeStrip{background:var(--red);color:var(--cream)}
+.nyeStrip :global(.btn.ghost){border-color:var(--cream)}

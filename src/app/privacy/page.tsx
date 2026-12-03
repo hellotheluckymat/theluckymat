@@ -1,0 +1,36 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Privacy" };
+
+export default function Privacy() {
+  return (
+    <section className="wrap" style={{ paddingTop: 48, maxWidth: 760 }}>
+      <p className="label">The Lucky Mat</p>
+      <h1 className="display" style={{ fontSize: "clamp(40px,7vw,72px)", marginTop: 12 }}>Privacy</h1>
+      <div style={{ marginTop: 24, display: "grid", gap: 14 }}>
+        <p>We keep this simple. Here&apos;s what we collect and what we do with it.</p>
+        <p className="label">What we collect</p>
+        <p>
+          Your name, email, mobile and, if you give it, your Instagram handle. When you book, we also keep what you
+          booked, what you paid and the names of anyone you bring. Card details go straight to Stripe. We never see or
+          store them.
+        </p>
+        <p className="label">Why</p>
+        <p>
+          To hold your spot, send you class details and changes, and run the class safely. If you join a waitlist, we
+          email and text you about that event. We only send club news if you ticked the box for it.
+        </p>
+        <p className="label">Who sees it</p>
+        <p>
+          The Lucky Mat team, plus the services that run the site: Stripe (payments), Neon (our database) and Vercel
+          (hosting). Some of these store data outside Australia. We never sell your details.
+        </p>
+        <p className="label">Your choices</p>
+        <p>
+          Every email and text has a way to unsubscribe. To see, fix or delete what we hold about you, message us on
+          Instagram or reply to any email from us and we&apos;ll sort it within 30 days.
+        </p>
+      </div>
+    </section>
+  );
+}

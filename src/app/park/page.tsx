@@ -59,7 +59,7 @@ export default async function Park() {
                   </span>
                   <span className={`mono ${s.right}`}>
                     {!isClass
-                      ? "Tickets soon"
+                      ? "Join the waitlist"
                       : full
                         ? "Full"
                         : n !== undefined && n <= 8
@@ -70,7 +70,11 @@ export default async function Park() {
               );
               return (
                 <li key={d.iso}>
-                  {open && isClass && !full ? (
+                  {!isClass ? (
+                    <Link href="/nye" className={`${cls} ${s.link}`}>
+                      {body}
+                    </Link>
+                  ) : open && isClass && !full ? (
                     <Link href={`/park/book/${d.iso}`} className={`${cls} ${s.link}`}>
                       {body}
                     </Link>

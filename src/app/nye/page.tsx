@@ -1,0 +1,118 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { NYE, NYE_CODE_TERMS, RECREATIONAL_WARNING, nyeSalesClosed, nyeTicketsOpen, nyeWaitlistOpen } from "@/lib/nye";
+import { nyeTicketsLeft } from "@/lib/nye-db";
+import TicketForm from "./TicketForm";
+import WaitlistForm from "./WaitlistForm";
+import s from "./nye.module.css";
+
+export const metadata: Metadata = {
+  title: "Sweat out the year · NYE",
+  description:
+    "New Year's Eve mat Pilates with Maddi. Our first ever class, Thu 31 Dec. Join the waitlist for first go at tickets.",
+};
+
+export const dynamic = "force-dynamic";
+
+export default async function Nye({ searchParams }: { searchParams: Promise<{ code?: string }> }) {
+  const { code } = await searchParams;
+  const selling = nyeTicketsOpen() && !nyeSalesClosed();
+  let left: number | null = null;
+  if (selling) {
+    try {
+      left = await nyeTicketsLeft();
+    } catch (e) {
+      console.error("nye left lookup failed", e);
+    }
+  }
+  const soldOut = selling && left === 0;
+  const showTickets = selling && left !== null && left > 0;
+  const waitlistOn = nyeWaitlistOpen() && !nyeSalesClosed();
+  const prefill = (code ?? "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 40).toUpperCase();
+
+  return (
+    <>
+      <section className={s.poster}>
+        <div className="wrap">
+          <p className="label">{NYE.dateLabel} · New Year&apos;s Eve</p>
+          <h1>sweat out the year</h1>
+          <p className={`italic ${s.sub}`}>our first ever class</p>
+          <div className={s.sticker}>
+            {showTickets && NYE.priceDollars !== null ? (
+              <>
+                <strong>${NYE.priceDollars}</strong>
+                <span className="label">{left !== null && left <= 8 ? `${left} left` : "Tickets on sale"}</span>
+              </>
+            ) : soldOut ? (
+              <strong>Sold out</strong>
+            ) : (
+              <>
+                <strong>Waitlist</strong>
+                <span className="label">Open now</span>
+              </>
+            )}
+          </div>
+        </div>
+      </section>
+      <div className={s.strip} />
+
+      <section className={`wrap ${s.grid}`}>
+        <div>
+          {showTickets && NYE.priceDollars !== null && left !== null ? (
+            <>
+              <p className="label">Tickets</p>
+              <h2 className="display">Grab your mat</h2>
+              <p className={s.lede}>{left} of {NYE.capacity} mats left. Once they&apos;re gone, they&apos;re gone.</p>
+              <TicketForm
+                price={NYE.priceDollars}
+                max={Math.min(NYE.maxPerOrder, left)}
+                code={prefill}
+                codeTerms={NYE_CODE_TERMS}
+                warning={RECREATIONAL_WARNING}
+              />
+            </>
+          ) : waitlistOn ? (
+            <>
+              <p className="label">{soldOut ? "Sold out" : "Waitlist"}</p>
+              <h2 className="display">{soldOut ? "Next in line" : "Get on the list"}</h2>
+              <p className={s.lede}>
+                {soldOut
+                  ? "Every mat is taken. Leave your details and we'll text you if one comes free."
+                  : `${NYE.waitlistPerk} Leave your details and we'll text and email you the second they're live.`}
+              </p>
+              <WaitlistForm max={NYE.maxPerOrder} />
+            </>
+          ) : (
+            <>
+              <p className="label">Waitlist</p>
+              <h2 className="display">Back soon</h2>
+              <p className={s.lede}>The waitlist opens shortly. Follow along on Instagram for the drop.</p>
+            </>
+          )}
+        </div>
+
+        <aside className={s.side}>
+          <p className="label">The night before the night</p>
+          <h3>One last sweat for 2026</h3>
+          <dl className={s.facts}>
+            <dt>When</dt>
+            <dd>{NYE.dateLabel}{NYE.time ? ` · ${NYE.time}` : " · time drops to the waitlist first"}</dd>
+            <dt>Where</dt>
+            <dd>{NYE.place ?? "Drops to the waitlist first"}</dd>
+            <dt>Mats</dt>
+            <dd>{NYE.capacity}, then it&apos;s sold out</dd>
+          </dl>
+          <ul>
+            <li>Mat Pilates with Maddi to close out the year</li>
+            <li>Bring a mate, bring water, wear something you can move in</li>
+            <li>Then go home and get ready for the night</li>
+          </ul>
+          <p className={s.club}>
+            The Lucky Mat is a Pilates social club and event brand. No studio, just good places to move.{" "}
+            <Link href="/nye/terms">Ticket terms</Link> · <Link href="/privacy">Privacy</Link>
+          </p>
+        </aside>
+      </section>
+    </>
+  );
+}

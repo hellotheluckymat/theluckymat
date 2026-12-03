@@ -19,6 +19,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <Image src="/brand/logo-red-transparent.png" alt="The Lucky Mat" width={140} height={58} priority />
             </Link>
             <nav aria-label="Main">
+              <Link className="navlink" href="/nye">NYE</Link>
               <Link className="navlink" href="/hens">Hens</Link>
               <Link className="navlink" href="/park">Park</Link>
               <Link className="navlink" href="/corporate">Corporate</Link>
@@ -37,6 +38,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <div>
               <p className="label">The Lucky Mat Club · est. 2026 · Melbourne</p>
               <p style={{ margin: "8px 0 0", fontSize: 15 }}>Move often. Call your mum. Bring a mate.</p>
+              <p style={{ margin: "8px 0 0", fontSize: 13 }}>
+                <Link href="/privacy">Privacy</Link>
+              </p>
             </div>
           </div>
         </footer>

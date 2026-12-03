@@ -34,6 +34,13 @@ export default function Home() {
         </div>
       </section>
 
+      <section className={`${s.strip} ${s.nyeStrip}`}>
+        <div className="wrap">
+          <p className="label">Thu 31 Dec · Sweat out the year · Our first ever class</p>
+          <Link className="btn ghost" href="/nye">Join the waitlist</Link>
+        </div>
+      </section>
+
       <section className={s.strip}>
         <div className="wrap">
           <p className="label">Pilates in the Park · Sundays 8am from 6 Dec · ${PARK_PRICE.one}</p>
