@@ -1,4 +1,4 @@
-.poster{background:var(--linen) url(/textures/nye-disco.jpg) center/cover no-repeat;color:var(--red);border-bottom:2px solid var(--red);position:relative}
+.poster{background:var(--linen) url(/textures/nye-sequin.jpg) center/cover no-repeat;color:var(--red);border-bottom:2px solid var(--red);position:relative}
 .poster :global(.wrap){padding-top:56px;padding-bottom:56px}
 .poster :global(.label){display:inline-block;background:var(--cream);color:var(--red);padding:6px 10px}
 .poster h1{font-family:var(--f-sport);font-weight:900;font-stretch:100%;text-transform:lowercase;color:var(--red);font-size:clamp(56px,10vw,132px);line-height:1.02;margin:16px 0 12px;letter-spacing:-.02em;max-width:9em}
