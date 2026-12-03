@@ -15,7 +15,7 @@ const tiles = [
 const photos = [
   { src: "/photos/club-group.jpg", alt: "Four friends stretching together on the mat", caption: "bring the mates" },
   { src: "/photos/maddi-reclining.jpg", alt: "Maddi on the mat with a hand weight", caption: "learn with Maddi" },
-  { src: "/photos/maddi-jump.jpg", alt: "Maddi jumping mid air, arms up", caption: "lucky to move" },
+  { src: "/photos/maddi-jump-full.jpg", alt: "Maddi jumping mid air, arms up", caption: "lucky to move" },
 ];
 
 export default function Home() {
@@ -49,7 +49,7 @@ export default function Home() {
 
       <section className={`wrap ${s.club}`}>
         <p className="label">The Lucky Mat club</p>
-        <h2 className="display">Real people, real mats</h2>
+        <h2 className="display">We bring the mats, you bring the mates</h2>
         <div className={s.photos}>
           {photos.map((p) => (
             <figure key={p.src} className={s.photo}>

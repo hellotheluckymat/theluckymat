@@ -95,7 +95,7 @@ export default async function Nye({ searchParams }: { searchParams: Promise<{ co
         <aside className={s.side}>
           <Image
             className={s.photo}
-            src="/photos/maddi-jump.jpg"
+            src="/photos/maddi-jump-full.jpg"
             alt="Maddi jumping mid air, arms up"
             width={900}
             height={1125}
