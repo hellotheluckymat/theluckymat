@@ -4,6 +4,7 @@ import Image from "next/image";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://theluckymat.com"),
   title: { default: "The Lucky Mat · Pilates with Maddi", template: "%s · The Lucky Mat" },
   description:
     "Mobile mat Pilates in Melbourne. Hens, workplaces, parks and launches. We bring the mats, you bring the mates.",
