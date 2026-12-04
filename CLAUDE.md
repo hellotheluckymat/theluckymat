@@ -50,12 +50,19 @@ Custom site, bookings, ticketing, payments and enquiries for The Lucky Mat (mobi
 - `/admin` lists waitlist and tickets, with CSVs at `/admin/nye-waitlist.csv` and `/admin/nye-tickets.csv`.
 - `/nye/terms` ticket terms (refund or credit if we cancel), `/privacy` policy.
 
+## Marketing data (4 Dec 2026)
+
+- Short links in `next.config.ts` (`/lucky`, `/maddi`, `/lucky-story`, `/maddi-story`, `/tiktok`) redirect to `/nye` with UTMs. `<Attribution />` in the layout saves the last tracked link in the `lm_src` cookie (30 days); waitlist and ticket rows store it plus "Where did you find us?" and postcode (`src/lib/attribution.ts`). `/admin` shows counts by link, answer and postcode.
+- Daily 9am Melbourne: Vercel cron (`vercel.json`, 22:00 and 23:00 UTC, the route only runs at Melbourne hour 9) hits `/api/cron/daily`, saves a `daily_stats` row and emails the rundown via Resend. `/admin/rundown` sends it now; `/admin/daily.csv` is the history.
+
 ## Environment variables (set in Vercel, never commit)
 
 - `DATABASE_URL` (Neon via Vercel Storage)
 - `STRIPE_SECRET_KEY` (test key until the real-payment test)
 - `STRIPE_WEBHOOK_SECRET` (signing secret of the webhook endpoint)
 - `NYE_TICKETS_PAUSED` (set to `1` to stop NYE ticket sales)
+- `CRON_SECRET` (any long random string; Vercel sends it to the cron route)
+- `RESEND_API_KEY`, `REPORT_EMAIL` (daily rundown; sender is onboarding@resend.dev until the domain is verified in Resend, set `REPORT_FROM` after)
 - `ADMIN_PASSWORD` (password for /admin, username `lucky`; gate is in `src/proxy.ts`)
 
 ## Commands

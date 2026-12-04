@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useActionState, useState } from "react";
 import { joinNyeWaitlist, type FormState } from "./actions";
+import FoundUs from "./FoundUs";
 import s from "./nye.module.css";
 
 export default function WaitlistForm({ max }: { max: number }) {
@@ -63,6 +64,7 @@ export default function WaitlistForm({ max }: { max: number }) {
           ))}
         </select>
       </label>
+      <FoundUs required />
       <div className={s.hp} aria-hidden="true">
         <label>
           Company

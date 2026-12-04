@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useActionState, useState } from "react";
 import { startNyeCheckout, type FormState } from "./actions";
+import FoundUs from "./FoundUs";
 import s from "./nye.module.css";
 
 export default function TicketForm({
@@ -59,6 +60,7 @@ export default function TicketForm({
           <textarea name="guests" maxLength={300} />
         </label>
       )}
+      <FoundUs required={false} />
       <label className={`${s.field} ${s.code}`}>
         Code (optional)
         <input name="code" defaultValue={code} autoCapitalize="characters" autoComplete="off" maxLength={40} />
