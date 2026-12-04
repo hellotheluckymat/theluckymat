@@ -1,6 +1,6 @@
 # The Lucky Mat website
 
-Custom site, bookings, ticketing, payments and enquiries for The Lucky Mat (mobile mat Pilates, Melbourne). Built with Claude Code, shipped through GitHub and Vercel.
+Custom site, bookings, ticketing, payments and enquiries for The Lucky Mat (mobile mat Pilates, Melbourne). Built with Claude Code, shipped through GitHub and Vercel. Live at https://theluckymat.com (bought 4 Dec 2026; theluckymat.vercel.app still works). Stripe return URLs use the request host, so nothing else hard-codes the domain.
 
 ## Stack
 
