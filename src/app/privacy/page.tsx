@@ -15,10 +15,15 @@ export default function Privacy() {
           booked, what you paid and the names of anyone you bring. Card details go straight to Stripe. We never see or
           store them.
         </p>
+        <p>
+          We also ask where you found us and, if you give it, your postcode. One small cookie remembers which link
+          brought you to the site, for 30 days. It stays on this site and isn&apos;t shared with anyone.
+        </p>
         <p className="label">Why</p>
         <p>
           To hold your spot, send you class details and changes, and run the class safely. If you join a waitlist, we
-          email and text you about that event. We only send club news if you ticked the box for it.
+          email and text you about that event. We only send club news if you ticked the box for it. Where you found us, your postcode and the link you
+          came from tell us which posts and places work, so we spend less on ads that don&apos;t.
         </p>
         <p className="label">Who sees it</p>
         <p>

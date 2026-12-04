@@ -67,6 +67,35 @@ export function ready() {
           created_at    timestamptz NOT NULL DEFAULT now(),
           paid_at       timestamptz
         )`;
+      // Where each sign-up came from (added 4 Dec 2026). See src/lib/attribution.ts.
+      for (const t of ["nye_waitlist", "nye_tickets"] as const) {
+        await q.query(
+          `ALTER TABLE ${t}
+             ADD COLUMN IF NOT EXISTS heard text,
+             ADD COLUMN IF NOT EXISTS postcode text,
+             ADD COLUMN IF NOT EXISTS utm_source text,
+             ADD COLUMN IF NOT EXISTS utm_medium text,
+             ADD COLUMN IF NOT EXISTS utm_campaign text,
+             ADD COLUMN IF NOT EXISTS utm_content text,
+             ADD COLUMN IF NOT EXISTS referrer text,
+             ADD COLUMN IF NOT EXISTS landing text`,
+        );
+      }
+      // One row per Melbourne day, written by the 9am cron (src/app/api/cron/daily).
+      await q`
+        CREATE TABLE IF NOT EXISTS daily_stats (
+          day             date PRIMARY KEY,
+          waitlist_people integer NOT NULL,
+          waitlist_slots  integer NOT NULL,
+          waitlist_new    integer NOT NULL,
+          news_ok         integer NOT NULL,
+          tickets_paid    integer NOT NULL,
+          tickets_cents   integer NOT NULL,
+          by_link         jsonb,
+          by_heard        jsonb,
+          emailed_at      timestamptz,
+          created_at      timestamptz NOT NULL DEFAULT now()
+        )`;
     })().catch((e) => {
       _ready = null;
       throw e;
