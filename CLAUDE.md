@@ -42,11 +42,20 @@ Custom site, bookings, ticketing, payments and enquiries for The Lucky Mat (mobi
 - Webhook: `POST /api/stripe/webhook` for `checkout.session.completed`, `.expired`, `.async_payment_succeeded`, `.async_payment_failed`.
 - Booking links only show when `DATABASE_URL` and `STRIPE_SECRET_KEY` are both set.
 
+## NYE "Sweat out the year" (Thu 31 Dec)
+
+- `/nye`: waitlist now (table `nye_waitlist`), tickets later (table `nye_tickets`, same hold + advisory lock pattern as park). Details, capacity, code terms and the Victorian recreational warning live in `src/lib/nye.ts`.
+- Tickets drop Mon 7 Dec: 9am waitlist only (checkout checks the email is on `nye_waitlist`), 5pm everyone. They also need `priceDollars` set and `RECREATIONAL_WARNING` filled in word for word from Consumer Affairs Victoria. `NYE_TICKETS_PAUSED=1` in Vercel stops sales. Otherwise the page is the waitlist.
+- 50% code is a Stripe promotion code (made in the Stripe dashboard). Typed on our form or on Stripe's page; `/nye?code=XXX` prefills it. Park checkout doesn't accept codes.
+- `/admin` lists waitlist and tickets, with CSVs at `/admin/nye-waitlist.csv` and `/admin/nye-tickets.csv`.
+- `/nye/terms` ticket terms (refund or credit if we cancel), `/privacy` policy.
+
 ## Environment variables (set in Vercel, never commit)
 
 - `DATABASE_URL` (Neon via Vercel Storage)
 - `STRIPE_SECRET_KEY` (test key until the real-payment test)
 - `STRIPE_WEBHOOK_SECRET` (signing secret of the webhook endpoint)
+- `NYE_TICKETS_PAUSED` (set to `1` to stop NYE ticket sales)
 - `ADMIN_PASSWORD` (password for /admin, username `lucky`; gate is in `src/proxy.ts`)
 
 ## Commands

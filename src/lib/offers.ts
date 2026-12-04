@@ -5,6 +5,7 @@ export type Offer = {
   slug: string;
   name: string;
   from: string;
+  launch?: string; // shown as a launch badge until it's live
   blurb: string;
   lines: { name: string; price: string; note: string }[];
 };
@@ -13,6 +14,7 @@ export const offers: Offer[] = [
   {
     slug: "hens",
     name: "Hens",
+    launch: "Launching Fri 1 Jan 2027",
     from: "from $450",
     blurb: "Stretch first. Champagne after. We bring the mats to your house, your Airbnb or your favourite park.",
     lines: [
@@ -33,6 +35,7 @@ export const offers: Offer[] = [
   {
     slug: "corporate",
     name: "Corporate",
+    launch: "Launching Fri 1 Jan 2027",
     from: "$350",
     blurb: "Corporate Sweat. Forty five minutes on the mat, back at your desk with better posture.",
     lines: [

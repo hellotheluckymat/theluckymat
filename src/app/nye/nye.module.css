@@ -1,0 +1,48 @@
+.poster{background:var(--linen) url(/textures/nye-sequin.jpg) center/cover no-repeat;color:var(--red);border-bottom:2px solid var(--red);position:relative}
+.poster :global(.wrap){padding-top:56px;padding-bottom:56px}
+.poster :global(.label){display:inline-block;background:var(--cream);color:var(--red);padding:6px 10px}
+.poster h1{font-family:var(--f-sport);font-weight:900;font-stretch:100%;text-transform:lowercase;color:var(--red);font-size:clamp(56px,10vw,132px);line-height:1.02;margin:16px 0 12px;letter-spacing:-.02em;max-width:9em}
+.poster h1 span{background:var(--cream);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.sub{display:block;width:fit-content;font-size:clamp(22px,2.6vw,32px);margin:0;color:var(--cream);background:var(--red);padding:2px 12px}
+.sticker{position:absolute;top:36px;right:var(--gutter);background:var(--ice);color:var(--red);border:2px solid var(--red);padding:14px 18px;text-align:center;transform:rotate(-4deg)}
+.sticker strong{display:block;font-family:var(--f-sport);font-stretch:62.5%;font-weight:900;font-size:40px;line-height:1;text-transform:uppercase}
+.sticker :global(.label){color:var(--red)}
+.strip{height:14px;background:var(--ice);border-bottom:2px solid var(--red)}
+
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;padding-top:48px}
+@media (max-width:860px){.grid{grid-template-columns:1fr}.sticker{position:static;display:inline-block;margin-top:20px}}
+.grid h2{font-size:clamp(32px,4vw,52px);margin:10px 0 12px}
+.lede{margin:0 0 8px;max-width:32em}
+
+.side{border-top:2px solid var(--red);padding-top:16px}
+.side h3{font-family:var(--f-display);font-weight:400;text-transform:uppercase;color:var(--red);font-size:clamp(24px,2.4vw,30px);line-height:1;margin:8px 0 12px}
+.side ul{margin:8px 0 0;padding-left:18px}
+.side li{margin:6px 0}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:16px 0;font-family:var(--f-mono);font-size:15px}
+.facts dt{color:var(--red)}
+.facts dd{margin:0}
+.club{margin-top:20px;font-size:15px}
+
+.form{display:grid;gap:14px;margin-top:24px}
+.options{border:0;padding:0;margin:0 0 8px;display:flex;flex-wrap:wrap;gap:10px}
+.options legend{margin-bottom:10px;width:100%}
+.opt,.on{min-width:64px;min-height:52px;padding:0 16px;border:2px solid var(--red);background:var(--cream);color:var(--chocolate);font:inherit;font-family:var(--f-mono);cursor:pointer}
+.on{background:var(--ice);color:var(--red)}
+.opt:disabled{opacity:.5;cursor:not-allowed}
+.field{display:grid;gap:6px;font-size:15px}
+.field input,.field textarea,.field select{font:inherit;font-size:17px;min-height:48px;padding:0 12px;border:2px solid var(--chocolate);background:var(--cream);color:var(--chocolate);border-radius:0}
+.field textarea{padding:10px 12px;min-height:80px;resize:vertical}
+.field input:focus,.field textarea:focus,.field select:focus{outline:3px solid var(--ice);outline-offset:0;border-color:var(--red)}
+.code input{text-transform:uppercase;font-family:var(--f-mono)}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:15px;margin:4px 0}
+.check input{width:22px;height:22px;accent-color:var(--red);flex:none;margin-top:2px}
+.error{background:var(--butter);border:2px solid var(--red);color:var(--red);padding:10px 14px;margin:0}
+.small{font-size:14px;margin:0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+.done{margin-top:24px;border:2px solid var(--red);background:var(--ice-mist);padding:24px}
+.done h3{font-family:var(--f-display);font-weight:400;text-transform:uppercase;color:var(--red);font-size:clamp(30px,4vw,44px);line-height:.95;margin:0 0 10px}
+.done p{margin:0 0 16px}
+.warning{white-space:pre-wrap;font-size:13px;line-height:1.45;border:2px solid var(--chocolate);background:var(--linen);padding:12px 14px;max-height:220px;overflow:auto}
+.side a,.form a{color:var(--red)}
+.photo{display:block;width:100%;height:auto;margin-bottom:20px}

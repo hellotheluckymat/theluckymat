@@ -8,7 +8,7 @@ export default function OfferPage({ slug }: { slug: string }) {
   if (!offer) notFound();
   return (
     <section className="wrap" style={{ paddingTop: 56 }}>
-      <p className="label">The Lucky Mat · {offer.name}</p>
+      <p className="label">The Lucky Mat · {offer.name}{offer.launch ? ` · ${offer.launch}` : ""}</p>
       <h1 className="display" style={{ fontSize: "clamp(48px,8vw,96px)", marginTop: 16 }}>
         {offer.name}
       </h1>
@@ -25,7 +25,7 @@ export default function OfferPage({ slug }: { slug: string }) {
         ))}
       </div>
       <p className="italic" style={{ fontSize: 26, color: "var(--red)", marginTop: 32 }}>
-        Enquiries open Friday 20 November
+        {offer.launch ?? "Enquiries open soon"}
       </p>
     </section>
   );

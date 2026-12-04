@@ -2,6 +2,9 @@
 // No classes Sun 20 Dec to Sun 3 Jan. Back Sun 10 Jan 2027.
 // Rain cancellations come back as credit.
 
+// Liam, 3 Dec: park Sundays aren't announced yet. Flip to true to show dates and booking.
+export const PARK_ANNOUNCED = false;
+
 export const PARK_PRICE = { one: 25, two: 35 } as const;
 export const PARK_CAPACITY = 20;
 

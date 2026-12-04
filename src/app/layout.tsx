@@ -6,7 +6,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: { default: "The Lucky Mat · Pilates with Maddi", template: "%s · The Lucky Mat" },
   description:
-    "Mobile mat Pilates in Melbourne. Hens, workplaces, parks and launches. We bring the mats. Pilates in the Park, Sundays 8am from 6 Dec.",
+    "Mobile mat Pilates in Melbourne. Hens, workplaces, parks and launches. We bring the mats, you bring the mates.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -19,11 +19,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <Image src="/brand/logo-red-transparent.png" alt="The Lucky Mat" width={140} height={58} priority />
             </Link>
             <nav aria-label="Main">
+              <Link className="navlink" href="/nye">NYE</Link>
               <Link className="navlink" href="/hens">Hens</Link>
               <Link className="navlink" href="/park">Park</Link>
               <Link className="navlink" href="/corporate">Corporate</Link>
               <Link className="navlink" href="/brands">Brands</Link>
-              <Link className="btn" href="/park">Book</Link>
+              <Link className="btn" href="/nye">Book</Link>
             </nav>
           </div>
         </header>
@@ -37,6 +38,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <div>
               <p className="label">The Lucky Mat Club · est. 2026 · Melbourne</p>
               <p style={{ margin: "8px 0 0", fontSize: 15 }}>Move often. Call your mum. Bring a mate.</p>
+              <p style={{ margin: "8px 0 0", fontSize: 13 }}>
+                <Link href="/privacy">Privacy</Link>
+              </p>
             </div>
           </div>
         </footer>
