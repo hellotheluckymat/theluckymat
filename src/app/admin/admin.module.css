@@ -7,3 +7,9 @@
 .table th{font-family:var(--f-sport);font-stretch:125%;font-weight:800;font-size:11px;letter-spacing:.16em;text-transform:uppercase;text-align:left;padding:8px 10px;background:var(--linen)}
 .table td{padding:10px;border-bottom:1px solid var(--linen)}
 .table a{color:var(--red)}
+.sendBox{margin-top:32px;border-top:2px solid var(--red);padding-top:16px;display:grid;gap:12px;max-width:520px}
+.sendBox h2{font-size:clamp(22px,2.6vw,30px)}
+.sendBox input{font:inherit;padding:12px 14px;border:2px solid var(--chocolate);background:var(--cream);border-radius:0}
+.ok{background:var(--ice);border:2px solid var(--red);color:var(--red);padding:10px 14px;margin:0}
+.bad{background:var(--butter);border:2px solid var(--red);color:var(--red);padding:10px 14px;margin:0}
+.preview{white-space:pre-wrap;font-family:var(--f-mono);font-size:14px;line-height:1.5;background:var(--linen);padding:16px;margin-top:12px}

@@ -1,0 +1,190 @@
+import "server-only";
+import { createHmac, timingSafeEqual } from "node:crypto";
+import { ready, sql } from "./db";
+import { colours } from "./brand";
+import { NYE } from "./nye";
+
+// The one-off "your code is in" email to the NYE waitlist, sent from /admin/email.
+export const NYE_CODE = "FRIENDSOFLUCKY";
+const SITE = "https://theluckymat.com";
+export const NYE_CODE_LINK = `${SITE}/nye?code=${NYE_CODE}`;
+export const NYE_EMAIL_SUBJECT = `Your NYE code is in: ${NYE_CODE}`;
+
+// Bulk sends need a sender on a domain verified in Resend. onboarding@resend.dev only
+// reaches the Resend account owner, so it is fine for the test and nothing else.
+export const waitlistFrom = () => process.env.WAITLIST_FROM || process.env.REPORT_FROM || "";
+
+// ---------- Unsubscribe links ----------
+
+const secret = () => process.env.CRON_SECRET || process.env.ADMIN_PASSWORD || "";
+export const optoutToken = (email: string) =>
+  createHmac("sha256", secret()).update(email.toLowerCase()).digest("base64url").slice(0, 32);
+export function optoutValid(email: string, token: string) {
+  if (!secret() || !email || !token) return false;
+  const a = Buffer.from(optoutToken(email));
+  const b = Buffer.from(token);
+  return a.length === b.length && timingSafeEqual(a, b);
+}
+const optoutLink = (email: string) =>
+  `${SITE}/unsubscribe?e=${encodeURIComponent(email)}&t=${optoutToken(email)}`;
+
+export async function optOut(email: string) {
+  await ready();
+  const e = email.toLowerCase();
+  await sql()`INSERT INTO email_optout (email) VALUES (${e}) ON CONFLICT DO NOTHING`;
+  await sql()`UPDATE nye_waitlist SET news_ok = false WHERE email = ${e}`;
+}
+
+// ---------- The email ----------
+
+const esc = (s: string) =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const firstName = (name: string) => name.trim().split(/\s+/)[0] || "there";
+
+export function codeEmailText(name: string, email: string) {
+  return `Hi ${firstName(name)},
+
+You're on the waitlist, so you're first in. Tickets for Sweat out the year open to the waitlist at 9am Mon 7 Dec, eight hours before everyone else at 5pm.
+
+Your code: ${NYE_CODE}
+It takes 50% off, so a $${NYE.priceDollars} ticket is $${(NYE.priceDollars ?? 0) / 2}.
+
+Grab your mat (the code fills itself in):
+${NYE_CODE_LINK}
+
+${NYE.dateLabel}, ${NYE.time}
+45 minutes of mat Pilates with Maddi, then coffee or matcha, time to mingle and a gift bag for every mat. We'll share the location with your ticket.
+
+Only ${NYE.capacity} mats. Once they're gone, they're gone.
+
+Book with the email you joined with. Code ends 11:59pm Wed 30 Dec, one code per order.
+
+See you on the mat,
+Maddi and The Lucky Mat
+
+You're getting this because you joined the NYE waitlist at theluckymat.com.
+Unsubscribe: ${optoutLink(email)}`;
+}
+
+export function codeEmailHtml(name: string, email: string) {
+  const c = colours;
+  const p = `margin:0 0 16px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.5;color:${c.chocolate}`;
+  return `<!doctype html><html><body style="margin:0;background:${c.cream}">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${c.cream}"><tr><td align="center" style="padding:24px 12px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:${c.cream}">
+<tr><td style="background:${c.red};padding:20px 24px;font-family:Georgia,serif;font-size:14px;letter-spacing:3px;text-transform:uppercase;color:${c.cream}">The Lucky Mat · NYE</td></tr>
+<tr><td style="padding:28px 24px 8px">
+<h1 style="margin:0 0 20px;font-family:Arial Black,Arial,sans-serif;font-size:34px;line-height:1.05;color:${c.red}">sweat out the year</h1>
+<p style="${p}">Hi ${esc(firstName(name))},</p>
+<p style="${p}">You're on the waitlist, so you're first in. Tickets open to the waitlist at <strong>9am Mon 7 Dec</strong>, eight hours before everyone else at 5pm.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 16px;border:2px solid ${c.red};background:${c.ice}"><tr><td style="padding:14px 18px;font-family:Arial,Helvetica,sans-serif;color:${c.red}">
+<div style="font-size:12px;letter-spacing:2px;text-transform:uppercase">Your code</div>
+<div style="font-family:Courier New,monospace;font-size:26px;font-weight:bold;letter-spacing:2px">${NYE_CODE}</div>
+<div style="font-size:14px">50% off: $${NYE.priceDollars} becomes $${(NYE.priceDollars ?? 0) / 2}</div>
+</td></tr></table>
+<p style="margin:0 0 24px"><a href="${NYE_CODE_LINK}" style="display:inline-block;background:${c.red};color:${c.cream};font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:16px;text-decoration:none;padding:14px 24px">Grab your mat</a></p>
+<p style="${p}"><strong>${NYE.dateLabel}, ${NYE.time}</strong><br>45 minutes of mat Pilates with Maddi, then coffee or matcha, time to mingle and a gift bag for every mat. We'll share the location with your ticket.</p>
+<p style="${p}">Only ${NYE.capacity} mats. Once they're gone, they're gone.</p>
+<p style="${p}">Book with the email you joined with. Code ends 11:59pm Wed 30 Dec, one code per order.</p>
+<p style="${p}">See you on the mat,<br>Maddi and The Lucky Mat</p>
+</td></tr>
+<tr><td style="padding:16px 24px;border-top:2px solid ${c.linen};font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.5;color:${c.chocolate}">
+You're getting this because you joined the NYE waitlist at theluckymat.com. <a href="${optoutLink(email)}" style="color:${c.red}">Unsubscribe</a>
+</td></tr>
+</table></td></tr></table></body></html>`;
+}
+
+// ---------- Who gets it ----------
+
+export type Recipient = { name: string; email: string };
+
+export async function codeEmailStatus() {
+  await ready();
+  const rows = (await sql()`
+    SELECT
+      (SELECT count(*) FROM nye_waitlist)::int AS total,
+      (SELECT count(*) FROM nye_code_emails)::int AS sent,
+      (SELECT count(*) FROM nye_waitlist w WHERE w.email IN (SELECT email FROM email_optout))::int AS opted_out`) as {
+    total: number;
+    sent: number;
+    opted_out: number;
+  }[];
+  return rows[0];
+}
+
+async function unsent(): Promise<Recipient[]> {
+  await ready();
+  return (await sql()`
+    SELECT w.name, w.email FROM nye_waitlist w
+    WHERE w.email NOT IN (SELECT email FROM nye_code_emails)
+      AND w.email NOT IN (SELECT email FROM email_optout)
+    ORDER BY w.created_at`) as Recipient[];
+}
+
+// ---------- Sending (Resend HTTP API) ----------
+
+type Result = { ok: boolean; message: string };
+
+export async function sendCodeTest(to: string): Promise<Result> {
+  const key = process.env.RESEND_API_KEY;
+  if (!key) return { ok: false, message: "RESEND_API_KEY isn't set in Vercel." };
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
+    body: JSON.stringify({
+      from: waitlistFrom() || "The Lucky Mat <onboarding@resend.dev>",
+      to: [to],
+      subject: `[Test] ${NYE_EMAIL_SUBJECT}`,
+      html: codeEmailHtml("Liam", to),
+      text: codeEmailText("Liam", to),
+    }),
+  });
+  if (!res.ok) return { ok: false, message: `Resend said no (${res.status}): ${(await res.text()).slice(0, 200)}` };
+  return { ok: true, message: `Test sent to ${to}. Check your inbox.` };
+}
+
+export async function sendCodeToWaitlist(): Promise<Result> {
+  const key = process.env.RESEND_API_KEY;
+  const from = waitlistFrom();
+  if (!key) return { ok: false, message: "RESEND_API_KEY isn't set in Vercel." };
+  if (!from || from.includes("resend.dev"))
+    return { ok: false, message: "Verify theluckymat.com in Resend and set WAITLIST_FROM in Vercel first." };
+
+  const people = await unsent();
+  if (people.length === 0) return { ok: true, message: "Everyone on the waitlist already has the code." };
+
+  let sent = 0;
+  for (let i = 0; i < people.length; i += 100) {
+    const chunk = people.slice(i, i + 100);
+    const res = await fetch("https://api.resend.com/emails/batch", {
+      method: "POST",
+      headers: {
+        authorization: `Bearer ${key}`,
+        "content-type": "application/json",
+        // Resend drops a repeat of the same batch within 24 hours.
+        "idempotency-key": `nye-code/${chunk.map((p) => p.email).join(",")}`.slice(0, 256),
+      },
+      body: JSON.stringify(
+        chunk.map((p) => ({
+          from,
+          to: [p.email],
+          subject: NYE_EMAIL_SUBJECT,
+          html: codeEmailHtml(p.name, p.email),
+          text: codeEmailText(p.name, p.email),
+          headers: { "List-Unsubscribe": `<${optoutLink(p.email)}>` },
+        })),
+      ),
+    });
+    if (!res.ok) {
+      const why = `Resend said no (${res.status}): ${(await res.text()).slice(0, 200)}`;
+      return { ok: false, message: sent ? `Sent ${sent}, then stopped. ${why}` : why };
+    }
+    const data = ((await res.json()) as { data?: { id: string }[] }).data ?? [];
+    for (let j = 0; j < chunk.length; j++) {
+      await sql()`INSERT INTO nye_code_emails (email, resend_id) VALUES (${chunk[j].email}, ${data[j]?.id ?? null})
+        ON CONFLICT DO NOTHING`;
+    }
+    sent += chunk.length;
+  }
+  return { ok: true, message: `Sent the code to ${sent} ${sent === 1 ? "person" : "people"}.` };
+}
