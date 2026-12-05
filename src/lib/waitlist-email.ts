@@ -104,10 +104,14 @@ export async function codeEmailStatus() {
     SELECT
       (SELECT count(*) FROM nye_waitlist)::int AS total,
       (SELECT count(*) FROM nye_code_emails)::int AS sent,
-      (SELECT count(*) FROM nye_waitlist w WHERE w.email IN (SELECT email FROM email_optout))::int AS opted_out`) as {
+      (SELECT count(*) FROM nye_waitlist w WHERE w.email IN (SELECT email FROM email_optout))::int AS opted_out,
+      (SELECT count(*) FROM nye_waitlist w
+        WHERE w.email NOT IN (SELECT email FROM nye_code_emails)
+          AND w.email NOT IN (SELECT email FROM email_optout))::int AS to_go`) as {
     total: number;
     sent: number;
     opted_out: number;
+    to_go: number;
   }[];
   return rows[0];
 }
@@ -180,10 +184,12 @@ export async function sendCodeToWaitlist(): Promise<Result> {
       return { ok: false, message: sent ? `Sent ${sent}, then stopped. ${why}` : why };
     }
     const data = ((await res.json()) as { data?: { id: string }[] }).data ?? [];
-    for (let j = 0; j < chunk.length; j++) {
-      await sql()`INSERT INTO nye_code_emails (email, resend_id) VALUES (${chunk[j].email}, ${data[j]?.id ?? null})
-        ON CONFLICT DO NOTHING`;
-    }
+    // One statement for the whole batch, so it's recorded all or nothing.
+    const emails = chunk.map((p) => p.email);
+    const ids = chunk.map((_, j) => data[j]?.id ?? "");
+    await sql()`INSERT INTO nye_code_emails (email, resend_id)
+      SELECT e, NULLIF(i, '') FROM unnest(${emails}::text[], ${ids}::text[]) AS t(e, i)
+      ON CONFLICT DO NOTHING`;
     sent += chunk.length;
   }
   return { ok: true, message: `Sent the code to ${sent} ${sent === 1 ? "person" : "people"}.` };

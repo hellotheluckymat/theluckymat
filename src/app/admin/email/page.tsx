@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Email the waitlist", robots: { index
 
 export default async function EmailWaitlist() {
   const st = await codeEmailStatus();
-  const left = Math.max(0, st.total - st.sent - st.opted_out);
+  const left = st.to_go;
   const from = waitlistFrom();
   const canSend = Boolean(process.env.RESEND_API_KEY && from && !from.includes("resend.dev"));
   const testTo = (process.env.REPORT_EMAIL ?? "").split(",")[0].trim();
