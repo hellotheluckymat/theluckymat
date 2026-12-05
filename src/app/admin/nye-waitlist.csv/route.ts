@@ -10,7 +10,7 @@ const cell = (v: unknown) => {
 
 export async function GET() {
   const rows = await waitlist();
-  const cols = ["name", "email", "phone", "instagram", "tickets", "news_ok", "joined"] as const;
+  const cols = ["name", "email", "phone", "instagram", "tickets", "news_ok", "heard", "postcode", "utm_source", "utm_medium", "utm_campaign", "utm_content", "referrer", "joined"] as const;
   const body = [cols.join(","), ...rows.map((r) => cols.map((c) => cell(r[c])).join(","))].join("\n");
   return new Response(body, {
     headers: {

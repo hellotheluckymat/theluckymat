@@ -1,16 +1,21 @@
 "use server";
 
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import type Stripe from "stripe";
 import { NYE, nyeSalePhase, nyeSalesClosed, nyeTicketsReady, nyeWaitlistOpen, nyeWhen } from "@/lib/nye";
 import { attachNyeSession, holdNyeTickets, joinWaitlist, markNyeCancelled, onWaitlist } from "@/lib/nye-db";
+import { SOURCE_COOKIE, cleanHeard, cleanPostcode, parseSource } from "@/lib/attribution";
 import { stripe } from "@/lib/stripe";
 
 export type FormState = { error?: string; ok?: boolean };
 
 const clean = (v: FormDataEntryValue | null, max = 120) => String(v ?? "").trim().slice(0, max);
 const isEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+
+async function source() {
+  return parseSource((await cookies()).get(SOURCE_COOKIE)?.value);
+}
 
 async function origin() {
   const h = await headers();
@@ -30,11 +35,14 @@ export async function joinNyeWaitlist(_prev: FormState, form: FormData): Promise
   const instagram = clean(form.get("instagram"), 40).replace(/^@+/, "") || null;
   const tickets = Math.min(NYE.maxPerOrder, Math.max(1, Number(form.get("tickets")) || 1));
   const newsOk = form.get("news") === "yes";
+  const heard = cleanHeard(form.get("heard"));
+  const postcode = cleanPostcode(form.get("postcode"));
 
   if (!name || !isEmail(email) || !phone) return { error: "We need your name, email and mobile." };
+  if (!heard) return { error: "Tell us where you found us." };
 
   try {
-    await joinWaitlist({ name, email, phone, instagram, tickets, newsOk });
+    await joinWaitlist({ name, email, phone, instagram, tickets, newsOk, heard, postcode, source: await source() });
   } catch (e) {
     console.error("waitlist join failed", e);
     return { error: "Something went wrong on our end. Try again in a minute." };
@@ -58,6 +66,8 @@ export async function startNyeCheckout(_prev: FormState, form: FormData): Promis
   const phone = clean(form.get("phone"), 30);
   const guests = qty > 1 ? clean(form.get("guests"), 300) || null : null;
   const code = clean(form.get("code"), 40).toUpperCase();
+  const heard = cleanHeard(form.get("heard"));
+  const postcode = cleanPostcode(form.get("postcode"));
 
   if (!name || !isEmail(email) || !phone) return { error: "We need your name, email and mobile." };
   if (form.get("health") !== "yes") return { error: "Tick the health check to book." };
@@ -78,7 +88,17 @@ export async function startNyeCheckout(_prev: FormState, form: FormData): Promis
   }
 
   const unitCents = NYE.priceDollars * 100;
-  const id = await holdNyeTickets({ qty, amountCents: unitCents * qty, name, email, phone, guests });
+  const id = await holdNyeTickets({
+    qty,
+    amountCents: unitCents * qty,
+    name,
+    email,
+    phone,
+    guests,
+    heard,
+    postcode,
+    source: await source(),
+  });
   if (!id) return { error: qty > 1 ? "Not enough tickets left for that many. Try fewer." : "Sold out." };
 
   const base = await origin();

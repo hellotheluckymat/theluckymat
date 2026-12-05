@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { roster, type RosterRow } from "@/lib/bookings";
 import { NYE } from "@/lib/nye";
-import { nyeRoster, waitlist } from "@/lib/nye-db";
+import { heardLabel } from "@/lib/attribution";
+import { nyeByHeard, nyeByLink, nyeByPostcode, nyeRoster, waitlist, type SourceCount } from "@/lib/nye-db";
 import { longDate, PARK_CAPACITY } from "@/lib/park";
 import s from "./admin.module.css";
 
@@ -9,7 +10,14 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Bookings", robots: { index: false, follow: false } };
 
 export default async function Admin() {
-  const [rows, wait, nye] = await Promise.all([roster(), waitlist(), nyeRoster()]);
+  const [rows, wait, nye, byLink, byHeard, byPostcode] = await Promise.all([
+    roster(),
+    waitlist(),
+    nyeRoster(),
+    nyeByLink(),
+    nyeByHeard(),
+    nyeByPostcode(),
+  ]);
   const nyeSold = nye.reduce((n, r) => n + r.qty, 0);
   const nyeCents = nye.reduce((n, r) => n + (r.paid_cents ?? r.amount_cents), 0);
   const nyeCoded = nye.filter((r) => r.promo_code).length;
@@ -31,7 +39,20 @@ export default async function Admin() {
       <p style={{ marginTop: 12, display: "flex", gap: 12, flexWrap: "wrap" }}>
         <a className="btn ghost" href="/admin/nye-waitlist.csv">Waitlist CSV</a>
         <a className="btn ghost" href="/admin/nye-tickets.csv">Tickets CSV</a>
+        <a className="btn ghost" href="/admin/daily.csv">Daily numbers CSV</a>
+        <a className="btn ghost" href="/admin/rundown">Send today&apos;s rundown</a>
       </p>
+
+      {(wait.length > 0 || nye.length > 0) && (
+        <div className={s.day}>
+          <div className={s.dayHead}>
+            <h2 className="display">Where they came from</h2>
+          </div>
+          <Counts title="Tracked link" rows={byLink} />
+          <Counts title="They told us" rows={byHeard.map((r) => ({ ...r, channel: heardLabel(r.channel) }))} />
+          {byPostcode.length > 0 && <Counts title="Postcode" rows={byPostcode} />}
+        </div>
+      )}
 
       {nye.length > 0 && (
         <div className={s.day}>
@@ -161,5 +182,30 @@ export default async function Admin() {
         );
       })}
     </section>
+  );
+}
+
+function Counts({ title, rows }: { title: string; rows: SourceCount[] }) {
+  return (
+    <div className={s.scroll} style={{ marginTop: 16 }}>
+      <table className={s.table}>
+        <thead>
+          <tr>
+            <th>{title}</th>
+            <th>Waitlist</th>
+            <th>Tickets paid</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.channel}>
+              <td>{r.channel}</td>
+              <td className="mono">{r.waitlist}</td>
+              <td className="mono">{r.tickets}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
