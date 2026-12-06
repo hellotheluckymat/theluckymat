@@ -7,7 +7,7 @@ import { attachNyeSession, holdNyeTickets, joinWaitlist, markNyeCancelled, onWai
 import { SOURCE_COOKIE, cleanHeard, cleanPostcode, parseSource } from "@/lib/attribution";
 import { stripe } from "@/lib/stripe";
 
-export type FormState = { error?: string; ok?: boolean; url?: string };
+export type FormState = { error?: string; ok?: boolean; url?: string; values?: Record<string, string> };
 
 const clean = (v: FormDataEntryValue | null, max = 120) => String(v ?? "").trim().slice(0, max);
 const isEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
@@ -56,13 +56,16 @@ async function findPromo(code: string): Promise<Stripe.PromotionCode | null> {
 
 // Any failure shows on the form with the reason, never a silent reload.
 export async function startNyeCheckout(prev: FormState, form: FormData): Promise<FormState> {
+  // Sent back with any error so the form keeps what they typed.
+  const values: Record<string, string> = {};
+  for (const k of ["name", "email", "phone", "guests", "code", "postcode"]) values[k] = clean(form.get(k), 300);
   try {
     const r = await checkout(prev, form);
     // The browser goes to Stripe itself (TicketForm), rather than a server redirect.
-    return typeof r === "string" ? { url: r } : r;
+    return typeof r === "string" ? { url: r } : { ...r, values };
   } catch (e) {
     console.error("nye checkout failed", e);
-    return { error: `Something broke on our end: ${errText(e)}. Screenshot this and DM us.` };
+    return { error: `Something broke on our end: ${errText(e)}. Screenshot this and DM us.`, values };
   }
 }
 

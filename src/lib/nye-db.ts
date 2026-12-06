@@ -40,7 +40,7 @@ export async function joinWaitlist(w: WaitlistEntry) {
 
 export async function onWaitlist(email: string): Promise<boolean> {
   await ready();
-  const rows = (await sql()`SELECT 1 FROM nye_waitlist WHERE email = ${email} LIMIT 1`) as unknown[];
+  const rows = (await sql()`SELECT 1 FROM nye_waitlist WHERE lower(trim(email)) = ${email.trim().toLowerCase()} LIMIT 1`) as unknown[];
   return rows.length > 0;
 }
 
