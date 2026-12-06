@@ -84,6 +84,7 @@ export default async function Nye({ searchParams }: { searchParams: Promise<{ co
                 code={prefill}
                 codeTerms={NYE_CODE_TERMS}
                 warning={RECREATIONAL_WARNING}
+                publishableKey={process.env.STRIPE_PUBLISHABLE_KEY ?? ""}
               />
             </>
           ) : waitlistOn ? (

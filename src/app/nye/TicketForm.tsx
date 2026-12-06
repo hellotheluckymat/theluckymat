@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useActionState, useState } from "react";
 import { startNyeCheckout, type FormState } from "./actions";
 import FoundUs from "./FoundUs";
+import PayForm from "./PayForm";
 import s from "./nye.module.css";
 
 export default function TicketForm({
@@ -12,15 +13,20 @@ export default function TicketForm({
   code,
   codeTerms,
   warning,
+  publishableKey,
 }: {
   price: number;
   max: number;
   code: string;
   codeTerms: string;
   warning: string;
+  publishableKey: string;
 }) {
   const [qty, setQty] = useState(1);
   const [state, action, pending] = useActionState<FormState, FormData>(startNyeCheckout, {});
+
+  if (state.clientSecret && state.ticketId && publishableKey)
+    return <PayForm publishableKey={publishableKey} clientSecret={state.clientSecret} ticketId={state.ticketId} />;
 
   return (
     <form action={action} className={s.form}>
