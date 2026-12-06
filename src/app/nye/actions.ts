@@ -8,7 +8,8 @@ import { attachNyeSession, holdNyeTickets, joinWaitlist, markNyeCancelled, onWai
 import { SOURCE_COOKIE, cleanHeard, cleanPostcode, parseSource } from "@/lib/attribution";
 import { stripe } from "@/lib/stripe";
 
-export type FormState = { error?: string; ok?: boolean };
+// clientSecret and ticketId come back when the embedded Stripe form is on (STRIPE_PUBLISHABLE_KEY set).
+export type FormState = { error?: string; ok?: boolean; clientSecret?: string; ticketId?: string };
 
 const clean = (v: FormDataEntryValue | null, max = 120) => String(v ?? "").trim().slice(0, max);
 const isEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
@@ -103,7 +104,11 @@ export async function startNyeCheckout(_prev: FormState, form: FormData): Promis
 
   const base = await origin();
   const place = NYE.place ? ` · ${NYE.place}` : "";
+  // With STRIPE_PUBLISHABLE_KEY set, payment happens in Stripe's embedded form on /nye.
+  // Without it, buyers go to Stripe's hosted page as before (delete the key to switch back).
+  const embedded = Boolean(process.env.STRIPE_PUBLISHABLE_KEY);
   let url: string | null = null;
+  let clientSecret: string | null = null;
   try {
     const session = await stripe().checkout.sessions.create({
       mode: "payment",
@@ -124,16 +129,30 @@ export async function startNyeCheckout(_prev: FormState, form: FormData): Promis
       metadata: { nye_ticket_id: id, qty: String(qty), promo: promo?.code ?? "" },
       payment_intent_data: { metadata: { nye_ticket_id: id } },
       expires_at: Math.floor(Date.now() / 1000) + 30 * 60,
-      success_url: `${base}/nye/booked?t=${id}`,
-      cancel_url: `${base}/nye/cancelled?t=${id}`,
+      ...(embedded
+        ? {
+            ui_mode: "form" as const,
+            billing_address_collection: "auto" as const,
+            phone_number_collection: { enabled: false },
+            automatic_tax: { enabled: false },
+            submit_type: "auto" as const,
+            integration_identifier: "custom_embedded_web_0001",
+            return_url: `${base}/nye/booked?t=${id}`,
+          }
+        : {
+            success_url: `${base}/nye/booked?t=${id}`,
+            cancel_url: `${base}/nye/cancelled?t=${id}`,
+          }),
     });
     await attachNyeSession(id, session.id);
     url = session.url;
+    clientSecret = session.client_secret;
   } catch (e) {
     console.error("nye checkout create failed", e);
     await markNyeCancelled(id);
     return { error: "Payments are having a moment. Try again in a minute." };
   }
+  if (embedded && clientSecret) return { clientSecret, ticketId: id };
   if (!url) return { error: "Payments are having a moment. Try again in a minute." };
   redirect(url);
 }
