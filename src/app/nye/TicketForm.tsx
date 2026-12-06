@@ -21,6 +21,7 @@ export default function TicketForm({
 }) {
   const [qty, setQty] = useState(1);
   const [state, action, pending] = useActionState<FormState, FormData>(startNyeCheckout, {});
+  const v = state.values ?? {};
   const errRef = useRef<HTMLParagraphElement>(null);
   useEffect(() => {
     if (state.url) window.location.assign(state.url);
@@ -49,26 +50,26 @@ export default function TicketForm({
       <p className="label">You</p>
       <label className={s.field}>
         Name
-        <input name="name" required autoComplete="name" maxLength={120} />
+        <input name="name" defaultValue={v.name} required autoComplete="name" maxLength={120} />
       </label>
       <label className={s.field}>
         Email
-        <input name="email" type="email" required autoComplete="email" maxLength={120} />
+        <input name="email" type="email" defaultValue={v.email} required autoComplete="email" maxLength={120} />
       </label>
       <label className={s.field}>
         Mobile
-        <input name="phone" type="tel" required autoComplete="tel" maxLength={30} />
+        <input name="phone" type="tel" defaultValue={v.phone} required autoComplete="tel" maxLength={30} />
       </label>
       {qty > 1 && (
         <label className={s.field}>
           Who&apos;s coming with you (names)
-          <textarea name="guests" maxLength={300} />
+          <textarea name="guests" defaultValue={v.guests} maxLength={300} />
         </label>
       )}
       <FoundUs required={false} />
       <label className={`${s.field} ${s.code}`}>
         Code (optional)
-        <input name="code" defaultValue={code} autoCapitalize="characters" autoComplete="off" maxLength={40} />
+        <input name="code" defaultValue={v.code ?? code} autoCapitalize="characters" autoComplete="off" maxLength={40} />
       </label>
       <p className={s.small}>{codeTerms}</p>
 
