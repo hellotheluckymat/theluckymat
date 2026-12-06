@@ -96,6 +96,18 @@ export function ready() {
           emailed_at      timestamptz,
           created_at      timestamptz NOT NULL DEFAULT now()
         )`;
+      // One row per address the NYE code email went to, so a second press never re-sends.
+      await q`
+        CREATE TABLE IF NOT EXISTS nye_code_emails (
+          email      text PRIMARY KEY,
+          resend_id  text,
+          sent_at    timestamptz NOT NULL DEFAULT now()
+        )`;
+      await q`
+        CREATE TABLE IF NOT EXISTS email_optout (
+          email      text PRIMARY KEY,
+          created_at timestamptz NOT NULL DEFAULT now()
+        )`;
     })().catch((e) => {
       _ready = null;
       throw e;

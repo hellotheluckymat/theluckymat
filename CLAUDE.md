@@ -47,6 +47,7 @@ Custom site, bookings, ticketing, payments and enquiries for The Lucky Mat (mobi
 - `/nye`: waitlist now (table `nye_waitlist`), tickets later (table `nye_tickets`, same hold + advisory lock pattern as park). Details, capacity, code terms and the Victorian recreational warning live in `src/lib/nye.ts`.
 - Tickets drop Mon 7 Dec: 9am waitlist only (checkout checks the email is on `nye_waitlist`), 5pm everyone. They also need `priceDollars` set and `RECREATIONAL_WARNING` filled in word for word from Consumer Affairs Victoria. `NYE_TICKETS_PAUSED=1` in Vercel stops sales. Otherwise the page is the waitlist.
 - 50% code is a Stripe promotion code (made in the Stripe dashboard). Typed on our form or on Stripe's page; `/nye?code=XXX` prefills it. Park checkout doesn't accept codes.
+- `/admin/email` sends the waitlist the FRIENDSOFLUCKY code email via Resend (`src/lib/waitlist-email.ts`): test first, then type SEND. `nye_code_emails` makes it once per address; `/unsubscribe` (HMAC link) fills `email_optout`. Bulk send needs `WAITLIST_FROM` on a Resend-verified domain.
 - `/admin` lists waitlist and tickets, with CSVs at `/admin/nye-waitlist.csv` and `/admin/nye-tickets.csv`.
 - `/nye/terms` ticket terms (refund or credit if we cancel), `/privacy` policy.
 
@@ -63,6 +64,7 @@ Custom site, bookings, ticketing, payments and enquiries for The Lucky Mat (mobi
 - `NYE_TICKETS_PAUSED` (set to `1` to stop NYE ticket sales)
 - `CRON_SECRET` (any long random string; Vercel sends it to the cron route)
 - `RESEND_API_KEY`, `REPORT_EMAIL` (daily rundown; sender is onboarding@resend.dev until the domain is verified in Resend, set `REPORT_FROM` after)
+- `WAITLIST_FROM` (e.g. `The Lucky Mat <hello@theluckymat.com>`, only once theluckymat.com is verified in Resend)
 - `ADMIN_PASSWORD` (password for /admin, username `lucky`; gate is in `src/proxy.ts`)
 
 ## Commands
