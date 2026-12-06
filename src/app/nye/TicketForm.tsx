@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { startNyeCheckout, type FormState } from "./actions";
 import FoundUs from "./FoundUs";
 import s from "./nye.module.css";
@@ -21,6 +21,11 @@ export default function TicketForm({
 }) {
   const [qty, setQty] = useState(1);
   const [state, action, pending] = useActionState<FormState, FormData>(startNyeCheckout, {});
+  const errRef = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (state.url) window.location.assign(state.url);
+    else if (state.error) errRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [state]);
 
   return (
     <form action={action} className={s.form}>
@@ -88,13 +93,13 @@ export default function TicketForm({
       </label>
 
       {state.error && (
-        <p className={s.error} role="alert">
+        <p className={s.error} role="alert" ref={errRef}>
           {state.error}
         </p>
       )}
 
-      <button className="btn" type="submit" disabled={pending}>
-        {pending ? "One sec" : `Pay $${price * qty}`}
+      <button className="btn" type="submit" disabled={pending || Boolean(state.url)}>
+        {pending || state.url ? "One sec" : `Pay $${price * qty}`}
       </button>
       <p className={s.small}>Full price, nothing added. Got a code? It comes off on the payment page.</p>
     </form>

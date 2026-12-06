@@ -1,14 +1,13 @@
 "use server";
 
 import { cookies, headers } from "next/headers";
-import { redirect } from "next/navigation";
 import type Stripe from "stripe";
 import { NYE, nyeSalePhase, nyeSalesClosed, nyeTicketsReady, nyeWaitlistOpen, nyeWhen } from "@/lib/nye";
 import { attachNyeSession, holdNyeTickets, joinWaitlist, markNyeCancelled, onWaitlist } from "@/lib/nye-db";
 import { SOURCE_COOKIE, cleanHeard, cleanPostcode, parseSource } from "@/lib/attribution";
 import { stripe } from "@/lib/stripe";
 
-export type FormState = { error?: string; ok?: boolean };
+export type FormState = { error?: string; ok?: boolean; url?: string };
 
 const clean = (v: FormDataEntryValue | null, max = 120) => String(v ?? "").trim().slice(0, max);
 const isEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
@@ -55,7 +54,21 @@ async function findPromo(code: string): Promise<Stripe.PromotionCode | null> {
   return list.data[0] ?? null;
 }
 
-export async function startNyeCheckout(_prev: FormState, form: FormData): Promise<FormState> {
+// Any failure shows on the form with the reason, never a silent reload.
+export async function startNyeCheckout(prev: FormState, form: FormData): Promise<FormState> {
+  try {
+    const r = await checkout(prev, form);
+    // The browser goes to Stripe itself (TicketForm), rather than a server redirect.
+    return typeof r === "string" ? { url: r } : r;
+  } catch (e) {
+    console.error("nye checkout failed", e);
+    return { error: `Something broke on our end: ${errText(e)}. Screenshot this and DM us.` };
+  }
+}
+
+const errText = (e: unknown) => (e instanceof Error ? e.message : String(e)).slice(0, 200);
+
+async function checkout(_prev: FormState, form: FormData): Promise<FormState | string> {
   const phase = nyeSalePhase();
   if (!nyeTicketsReady() || phase === "before" || nyeSalesClosed() || NYE.priceDollars === null)
     return { error: "Tickets aren't on sale right now." };
@@ -123,7 +136,7 @@ export async function startNyeCheckout(_prev: FormState, form: FormData): Promis
       client_reference_id: id,
       metadata: { nye_ticket_id: id, qty: String(qty), promo: promo?.code ?? "" },
       payment_intent_data: { metadata: { nye_ticket_id: id } },
-      expires_at: Math.floor(Date.now() / 1000) + 30 * 60,
+      expires_at: Math.floor(Date.now() / 1000) + 31 * 60, // Stripe needs at least 30 min
       success_url: `${base}/nye/booked?t=${id}`,
       cancel_url: `${base}/nye/cancelled?t=${id}`,
     });
@@ -131,9 +144,9 @@ export async function startNyeCheckout(_prev: FormState, form: FormData): Promis
     url = session.url;
   } catch (e) {
     console.error("nye checkout create failed", e);
-    await markNyeCancelled(id);
-    return { error: "Payments are having a moment. Try again in a minute." };
+    await markNyeCancelled(id).catch(() => {});
+    return { error: `Payments said no: ${errText(e)}` };
   }
   if (!url) return { error: "Payments are having a moment. Try again in a minute." };
-  redirect(url);
+  return url;
 }
