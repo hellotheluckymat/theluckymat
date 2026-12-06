@@ -8,7 +8,7 @@ import { NYE } from "./nye";
 export const NYE_CODE = "FRIENDSOFLUCKY";
 const SITE = "https://theluckymat.com";
 export const NYE_CODE_LINK = `${SITE}/nye?code=${NYE_CODE}`;
-export const NYE_EMAIL_SUBJECT = `Your NYE code is in: ${NYE_CODE}`;
+export const NYE_EMAIL_SUBJECT = `Welcome to Club Lucky: your NYE code ${NYE_CODE}`;
 
 // Bulk sends need a sender on a domain verified in Resend. onboarding@resend.dev only
 // reaches the Resend account owner, so it is fine for the test and nothing else.
@@ -41,23 +41,26 @@ const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const firstName = (name: string) => name.trim().split(/\s+/)[0] || "there";
 
+// Copy by Liam, 6 Dec 2026.
 export function codeEmailText(name: string, email: string) {
   return `Hi ${firstName(name)},
 
-You're on the waitlist, so you're first in. Tickets for Sweat out the year open to the waitlist at 9am Mon 7 Dec, eight hours before everyone else at 5pm.
+THANKYOU for supporting The Lucky Mat's first event, you're now an official member of Club Lucky.
 
-Your code: ${NYE_CODE}
-It takes 50% off, so a $${NYE.priceDollars} ticket is $${(NYE.priceDollars ?? 0) / 2}.
+Tickets for Sweat out the year open to the Club at 9am, Mon 7 Dec and you get first pick. Link is below.
 
-Grab your mat (the code fills itself in):
+Book your mat (the code fills itself in):
 ${NYE_CODE_LINK}
 
+Your code: ${NYE_CODE}
+Gets you 50% off your ticket, pays to be part of the Club right?
+Book with the email you joined the waitlist with so we know you're part of Club Lucky.
+
+Event details:
 ${NYE.dateLabel}, ${NYE.time}
-45 minutes of mat Pilates with Maddi, then coffee or matcha, time to mingle and a gift bag for every mat. We'll share the location with your ticket.
+45 minutes of mat Pilates with Maddi, then coffee or matcha, time to mingle and a gift bag for every mat. We'll share location details closer to the event.
 
-Only ${NYE.capacity} mats. Once they're gone, they're gone.
-
-Book with the email you joined with. Code ends 11:59pm Wed 30 Dec, one code per order.
+${NYE.capacity} mats only, so get in quick!
 
 See you on the mat,
 Maddi and The Lucky Mat
@@ -72,20 +75,21 @@ export function codeEmailHtml(name: string, email: string) {
   return `<!doctype html><html><body style="margin:0;background:${c.cream}">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${c.cream}"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:${c.cream}">
-<tr><td style="background:${c.red};padding:20px 24px;font-family:Georgia,serif;font-size:14px;letter-spacing:3px;text-transform:uppercase;color:${c.cream}">The Lucky Mat · NYE</td></tr>
+<tr><td style="background:${c.red};padding:20px 24px;font-family:Georgia,serif;font-size:14px;letter-spacing:3px;text-transform:uppercase;color:${c.cream}">The Lucky Mat · Club Lucky</td></tr>
 <tr><td style="padding:28px 24px 8px">
 <h1 style="margin:0 0 20px;font-family:Arial Black,Arial,sans-serif;font-size:34px;line-height:1.05;color:${c.red}">sweat out the year</h1>
 <p style="${p}">Hi ${esc(firstName(name))},</p>
-<p style="${p}">You're on the waitlist, so you're first in. Tickets open to the waitlist at <strong>9am Mon 7 Dec</strong>, eight hours before everyone else at 5pm.</p>
+<p style="${p}">THANKYOU for supporting The Lucky Mat's first event, you're now an official member of Club Lucky.</p>
+<p style="${p}">Tickets for Sweat out the year open to the Club at <strong>9am, Mon 7 Dec</strong> and you get first pick. Link is below.</p>
+<p style="margin:0 0 24px"><a href="${NYE_CODE_LINK}" style="display:inline-block;background:${c.red};color:${c.cream};font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:16px;text-decoration:none;padding:14px 24px">Book your mat</a></p>
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 16px;border:2px solid ${c.red};background:${c.ice}"><tr><td style="padding:14px 18px;font-family:Arial,Helvetica,sans-serif;color:${c.red}">
 <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase">Your code</div>
 <div style="font-family:Courier New,monospace;font-size:26px;font-weight:bold;letter-spacing:2px">${NYE_CODE}</div>
-<div style="font-size:14px">50% off: $${NYE.priceDollars} becomes $${(NYE.priceDollars ?? 0) / 2}</div>
+<div style="font-size:14px">Gets you 50% off your ticket, pays to be part of the Club right?</div>
 </td></tr></table>
-<p style="margin:0 0 24px"><a href="${NYE_CODE_LINK}" style="display:inline-block;background:${c.red};color:${c.cream};font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:16px;text-decoration:none;padding:14px 24px">Grab your mat</a></p>
-<p style="${p}"><strong>${NYE.dateLabel}, ${NYE.time}</strong><br>45 minutes of mat Pilates with Maddi, then coffee or matcha, time to mingle and a gift bag for every mat. We'll share the location with your ticket.</p>
-<p style="${p}">Only ${NYE.capacity} mats. Once they're gone, they're gone.</p>
-<p style="${p}">Book with the email you joined with. Code ends 11:59pm Wed 30 Dec, one code per order.</p>
+<p style="${p}">Book with the email you joined the waitlist with so we know you're part of Club Lucky.</p>
+<p style="${p}"><strong>Event details</strong><br>${NYE.dateLabel}, ${NYE.time}<br>45 minutes of mat Pilates with Maddi, then coffee or matcha, time to mingle and a gift bag for every mat. We'll share location details closer to the event.</p>
+<p style="${p}">${NYE.capacity} mats only, so get in quick!</p>
 <p style="${p}">See you on the mat,<br>Maddi and The Lucky Mat</p>
 </td></tr>
 <tr><td style="padding:16px 24px;border-top:2px solid ${c.linen};font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.5;color:${c.chocolate}">
