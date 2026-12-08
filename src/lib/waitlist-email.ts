@@ -25,7 +25,7 @@ export function optoutValid(email: string, token: string) {
   const b = Buffer.from(token);
   return a.length === b.length && timingSafeEqual(a, b);
 }
-const optoutLink = (email: string) =>
+export const optoutLink = (email: string) =>
   `${SITE}/unsubscribe?e=${encodeURIComponent(email)}&t=${optoutToken(email)}`;
 
 export async function optOut(email: string) {

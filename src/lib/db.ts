@@ -81,6 +81,13 @@ export function ready() {
              ADD COLUMN IF NOT EXISTS landing text`,
         );
       }
+      // One row per waitlist address the "tickets are on sale" reminder went to (added 9 Dec 2026).
+      await q`
+        CREATE TABLE IF NOT EXISTS nye_reminder_emails (
+          email      text PRIMARY KEY,
+          resend_id  text,
+          sent_at    timestamptz NOT NULL DEFAULT now()
+        )`;
       // When the booking confirmation email went out (added 9 Dec 2026). See src/lib/nye-confirm.ts.
       await q`ALTER TABLE nye_tickets ADD COLUMN IF NOT EXISTS confirm_sent_at timestamptz`;
       // One row per Melbourne day, written by the 9am cron (src/app/api/cron/daily).
