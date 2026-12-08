@@ -38,6 +38,7 @@ export default async function Admin() {
       </p>
       <p style={{ marginTop: 12, display: "flex", gap: 12, flexWrap: "wrap" }}>
         <a className="btn" href="/admin/email">Email the waitlist</a>
+        <a className="btn" href="/admin/reminder">Remind the waitlist</a>
         <a className="btn ghost" href="/admin/confirmations">Booking confirmations</a>
         <a className="btn ghost" href="/admin/nye-waitlist.csv">Waitlist CSV</a>
         <a className="btn ghost" href="/admin/nye-tickets.csv">Tickets CSV</a>
