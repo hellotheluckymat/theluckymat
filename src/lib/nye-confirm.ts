@@ -46,7 +46,7 @@ function lines(o: ConfirmOrder) {
       "A gift bag from our sponsors for every mat",
     ],
     where: NYE.place ? `Where: ${NYE.place}` : "Where: we'll send the location closer to the day.",
-    bring: "Bring water, a layer and something you can move in. We bring the mats.",
+    bring: "Bring water and something you can move in. We bring everything else.",
     help: "Need to change something? Just reply to this email.",
   };
 }
@@ -70,7 +70,7 @@ ${l.bring}
 ${l.help}
 
 See you on the mat,
-Maddi and The Lucky Mat
+The Lucky Mat
 
 Ticket terms: ${SITE}/nye/terms`;
 }
@@ -97,7 +97,7 @@ export function confirmHtml(o: ConfirmOrder) {
 <p style="${p}">${esc(l.where)}</p>
 <p style="${p}">${esc(l.bring)}</p>
 <p style="${p}">${esc(l.help)}</p>
-<p style="${p}">See you on the mat,<br>Maddi and The Lucky Mat</p>
+<p style="${p}">See you on the mat,<br>The Lucky Mat</p>
 </td></tr>
 <tr><td style="padding:16px 24px;border-top:2px solid ${c.linen};font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.5;color:${c.chocolate}">
 <a href="${SITE}/nye/terms" style="color:${c.red}">Ticket terms</a> · theluckymat.com
