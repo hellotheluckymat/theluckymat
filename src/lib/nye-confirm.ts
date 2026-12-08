@@ -141,20 +141,28 @@ export async function sendNyeConfirmation(id: string): Promise<Result> {
   const o = rows[0];
   if (!o) return { ok: true, message: "Already sent." };
 
-  const res = await resend(
-    s.key,
-    {
-      from: s.from,
-      to: [o.email],
-      reply_to: replyTo(),
-      subject: CONFIRM_SUBJECT,
-      html: confirmHtml(o),
-      text: confirmText(o),
-    },
-    `nye-confirm/${o.id}`,
-  );
+  // Any failure releases the claim, so the next try or the admin catch-up can send it.
+  const release = () => sql()`UPDATE nye_tickets SET confirm_sent_at = NULL WHERE id = ${o.id}`;
+  let res: Response;
+  try {
+    res = await resend(
+      s.key,
+      {
+        from: s.from,
+        to: [o.email],
+        reply_to: replyTo(),
+        subject: CONFIRM_SUBJECT,
+        html: confirmHtml(o),
+        text: confirmText(o),
+      },
+      `nye-confirm/${o.id}`,
+    );
+  } catch (e) {
+    await release();
+    return { ok: false, message: `Couldn't reach Resend: ${e instanceof Error ? e.message : String(e)}` };
+  }
   if (!res.ok) {
-    await sql()`UPDATE nye_tickets SET confirm_sent_at = NULL WHERE id = ${o.id}`;
+    await release();
     return { ok: false, message: `Resend said no (${res.status}): ${(await res.text()).slice(0, 200)}` };
   }
   return { ok: true, message: `Sent to ${o.email}.` };
