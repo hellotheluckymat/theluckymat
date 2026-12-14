@@ -1,5 +1,6 @@
 import "server-only";
 import { colours } from "./brand";
+import { businessLine } from "./business";
 import { ready, sql } from "./db";
 import { NYE } from "./nye";
 import { waitlistFrom } from "./waitlist-email";
@@ -72,7 +73,8 @@ ${l.help}
 See you on the mat,
 The Lucky Mat
 
-Ticket terms: ${SITE}/nye/terms`;
+Ticket terms: ${SITE}/nye/terms
+${businessLine()}`;
 }
 
 export function confirmHtml(o: ConfirmOrder) {
@@ -100,7 +102,7 @@ export function confirmHtml(o: ConfirmOrder) {
 <p style="${p}">See you on the mat,<br>The Lucky Mat</p>
 </td></tr>
 <tr><td style="padding:16px 24px;border-top:2px solid ${c.linen};font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.5;color:${c.chocolate}">
-<a href="${SITE}/nye/terms" style="color:${c.red}">Ticket terms</a> · theluckymat.com
+<a href="${SITE}/nye/terms" style="color:${c.red}">Ticket terms</a> · theluckymat.com<br>${esc(businessLine())}
 </td></tr>
 </table></td></tr></table></body></html>`;
 }

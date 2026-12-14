@@ -86,7 +86,7 @@ export default function BookForm({
       <button className="btn" type="submit" disabled={pending}>
         {pending ? "One sec" : `Pay $${spots === 2 ? two : one}`}
       </button>
-      <p className={s.small}>Rained out? Your class comes back as credit for next Sunday.</p>
+      <p className={s.small}>Rained out? You pick a refund or credit for another Sunday.</p>
     </form>
   );
 }

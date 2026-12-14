@@ -109,7 +109,7 @@ export default async function Park() {
             <li>45 minutes of mat Pilates with Maddi</li>
             <li>{PARK_CAPACITY} mats a class, so book ahead</li>
             <li>Bring your own mat or borrow one of ours</li>
-            <li>Rained out? Your class comes back as credit for next Sunday</li>
+            <li>Rained out? You pick a refund or credit for another Sunday</li>
           </ul>
         </aside>
       </section>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import Attribution from "./Attribution";
+import { businessLine } from "@/lib/business";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -42,8 +43,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <p className="label">The Lucky Mat Club · est. 2026 · Melbourne</p>
               <p style={{ margin: "8px 0 0", fontSize: 15 }}>Move often. Call your mum. Bring a mate.</p>
               <p style={{ margin: "8px 0 0", fontSize: 13 }}>
-                <Link href="/privacy">Privacy</Link>
+                <Link href="/privacy">Privacy</Link> · <Link href="/nye/terms">Ticket terms</Link>
               </p>
+              <p style={{ margin: "8px 0 0", fontSize: 13 }}>{businessLine()}</p>
             </div>
           </div>
         </footer>

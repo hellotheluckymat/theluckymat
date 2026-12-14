@@ -1,6 +1,6 @@
 // Pilates in the Park: Sundays 8am from Sun 6 Dec 2026.
 // No classes Sun 20 Dec to Sun 3 Jan. Back Sun 10 Jan 2027.
-// Rain cancellations come back as credit.
+// Rain cancellations: the buyer picks a refund or a credit (Australian Consumer Law).
 
 // Liam, 3 Dec: park Sundays aren't announced yet. Flip to true to show dates and booking.
 export const PARK_ANNOUNCED = false;
