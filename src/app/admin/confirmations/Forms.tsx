@@ -1,15 +1,26 @@
 "use client";
 
 import { useActionState } from "react";
-import { sendMissing, sendTest, type SendState } from "./actions";
+import { checkStripe, sendMissing, sendTest, type SendState } from "./actions";
 import s from "../admin.module.css";
 
 export default function Forms({ testTo, toGo, canSend }: { testTo: string; toGo: number; canSend: boolean }) {
   const [test, testAction, testing] = useActionState<SendState, FormData>(sendTest, {});
   const [all, allAction, sending] = useActionState<SendState, FormData>(sendMissing, {});
+  const [chk, chkAction, checking] = useActionState<SendState, FormData>(checkStripe, {});
 
   return (
     <>
+      <form action={chkAction} className={s.sendBox}>
+        <h2 className="display">Check Stripe for missed payments</h2>
+        <p>
+          Finds anyone who paid but isn&apos;t showing as booked, books them in and sends their confirmation. Safe to tap any
+          time. It also runs every morning at 9.
+        </p>
+        <button className="btn ghost" disabled={checking}>{checking ? "Checking" : "Check Stripe now"}</button>
+        {chk.message && <p className={chk.ok ? s.ok : s.bad}>{chk.message}</p>}
+      </form>
+
       <form action={testAction} className={s.sendBox}>
         <h2 className="display">1. Send a test to yourself</h2>
         <input name="to" type="email" defaultValue={testTo} placeholder="you@example.com" required />

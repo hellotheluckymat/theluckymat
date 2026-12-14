@@ -1,3 +1,4 @@
+import { catchMissedPayments } from "@/lib/nye-settle";
 import { alreadyEmailed, collectDaily, markEmailed, melbourneNow, sendRundown } from "@/lib/daily";
 
 export const dynamic = "force-dynamic";
@@ -13,6 +14,14 @@ export async function GET(req: Request) {
   const force = new URL(req.url).searchParams.get("force") === "1";
   const { day, hour } = melbourneNow();
   if (!force && hour !== 9) return Response.json({ skipped: `Melbourne hour is ${hour}` });
+
+  // Book anyone whose payment the webhook missed, before counting.
+  try {
+    const caught = await catchMissedPayments();
+    if (caught.recovered) console.log("daily: recovered missed NYE payments", caught);
+  } catch (e) {
+    console.error("daily: catchMissedPayments failed", e);
+  }
 
   const stats = await collectDaily(day);
   if (!force && (await alreadyEmailed(day))) return Response.json({ collected: day, emailed: "already" });

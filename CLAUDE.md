@@ -50,6 +50,7 @@ Custom site, bookings, ticketing, payments and enquiries for The Lucky Mat (mobi
 - `/admin/email` sends the waitlist the FRIENDSOFLUCKY code email via Resend (`src/lib/waitlist-email.ts`): test first, then type SEND. `nye_code_emails` makes it once per address; `/unsubscribe` (HMAC link) fills `email_optout`. Bulk send needs `WAITLIST_FROM` on a Resend-verified domain.
 - `/admin/reminder` sends the "tickets are on sale, code still works" reminder (`src/lib/nye-reminder.ts`) to waitlist emails with no paid ticket (matched on lower(trim(email))), skipping opt-outs; `nye_reminder_emails` makes it once per address.
 - Booking confirmation email (`src/lib/nye-confirm.ts`) goes out from `settleNyeSession` the moment an order is paid (webhook or /nye/booked), once per order via `nye_tickets.confirm_sent_at`. Reply-to is `REPORT_EMAIL`. `/admin/confirmations` sends a test and catches up paid orders that have none.
+- Safety net if the webhook misses: `catchMissedPayments()` (`src/lib/nye-settle.ts`) asks Stripe about every pending NYE order with a session, settles paid ones (which emails them) and cancels expired ones. Runs in the daily cron and from the "Check Stripe now" button on `/admin/confirmations`.
 - `/admin` lists waitlist and tickets, with CSVs at `/admin/nye-waitlist.csv` and `/admin/nye-tickets.csv`.
 - `/nye/terms` ticket terms (refund or credit if we cancel), `/privacy` policy.
 
