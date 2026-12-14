@@ -1,7 +1,8 @@
 import "server-only";
 import type Stripe from "stripe";
 import { sendNyeConfirmation } from "./nye-confirm";
-import { markNyePaid } from "./nye-db";
+import { sql, ready } from "./db";
+import { markNyeCancelled, markNyePaid } from "./nye-db";
 import { stripe } from "./stripe";
 
 export const sessionIsPaid = (s: Stripe.Checkout.Session) =>
@@ -28,4 +29,32 @@ export async function settleNyeSession(s: Stripe.Checkout.Session) {
   } catch (e) {
     console.error("nye confirmation failed", id, e);
   }
+}
+
+// Safety net for when the Stripe webhook doesn't reach us and the buyer closed the tab before
+// /nye/booked loaded. Asks Stripe about every order still pending, records the paid ones (which
+// also sends their confirmation) and frees the ones whose checkout expired unpaid.
+export async function catchMissedPayments(): Promise<{ checked: number; recovered: number; freed: number; errors: number }> {
+  await ready();
+  const rows = (await sql()`
+    SELECT id, stripe_session_id FROM nye_tickets
+    WHERE status = 'pending' AND stripe_session_id IS NOT NULL
+    ORDER BY created_at DESC LIMIT 200`) as { id: string; stripe_session_id: string }[];
+  let recovered = 0, freed = 0, errors = 0;
+  for (const r of rows) {
+    try {
+      const s = await stripe().checkout.sessions.retrieve(r.stripe_session_id);
+      if (sessionIsPaid(s)) {
+        await settleNyeSession(s);
+        recovered++;
+      } else if (s.status === "expired") {
+        await markNyeCancelled(r.id);
+        freed++;
+      }
+    } catch (e) {
+      errors++;
+      console.error("catchMissedPayments", r.id, e);
+    }
+  }
+  return { checked: rows.length, recovered, freed, errors };
 }
