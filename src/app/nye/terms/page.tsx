@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { NYE, NYE_CODE_TERMS, RECREATIONAL_WARNING } from "@/lib/nye";
+import { businessLine, contactWords } from "@/lib/business";
 
 export const metadata: Metadata = { title: "NYE ticket terms" };
 
@@ -19,7 +20,9 @@ export default function NyeTerms() {
         <li>If the weather turns, we&apos;ll tell you by text the night before whether we&apos;re moving, going ahead or cancelling. A cancellation means a refund or credit, your pick.</li>
         <li>Tell Maddi about any injury, pregnancy or condition before class. Move within your limits.</li>
         <li>Discount codes: {NYE_CODE_TERMS}</li>
+        <li>Questions, changes or a problem with your booking? {contactWords().replace(/^./, (c) => c.toUpperCase())}.</li>
       </ol>
+      <p style={{ marginTop: 24, fontSize: 14 }}>These tickets are sold by {businessLine()}.</p>
       {RECREATIONAL_WARNING && (
         <div style={{ marginTop: 32, whiteSpace: "pre-wrap", fontSize: 14, border: "2px solid var(--chocolate)", padding: 16 }}>
           {RECREATIONAL_WARNING}

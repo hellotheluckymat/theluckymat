@@ -52,7 +52,7 @@ export default async function Booked({ searchParams }: { searchParams: Promise<{
         {booking.spots === 2 && booking.mate_name
           ? `Two mats saved for you and ${booking.mate_name}.`
           : "One mat saved with your name on it."}{" "}
-        We&apos;ll send the park details the week before. Bring water and a layer. If it rains, your class comes back as credit.
+        We&apos;ll send the park details the week before. Bring water and a layer. If we cancel for rain, you pick a refund or credit for another Sunday.
       </p>
       <p className="mono" style={{ marginTop: 20 }}>Paid ${(booking.amount_cents / 100).toFixed(0)}</p>
       <p style={{ marginTop: 32 }}>

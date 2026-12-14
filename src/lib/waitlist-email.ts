@@ -2,6 +2,7 @@ import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { ready, sql } from "./db";
 import { colours } from "./brand";
+import { businessLine } from "./business";
 import { NYE } from "./nye";
 
 // The one-off "your code is in" email to the NYE waitlist, sent from /admin/email.
@@ -66,7 +67,8 @@ See you on the mat,
 Maddi and The Lucky Mat
 
 You're getting this because you joined the NYE waitlist at theluckymat.com.
-Unsubscribe: ${optoutLink(email)}`;
+Unsubscribe: ${optoutLink(email)}
+${businessLine()}`;
 }
 
 export function codeEmailHtml(name: string, email: string) {
@@ -93,7 +95,7 @@ export function codeEmailHtml(name: string, email: string) {
 <p style="${p}">See you on the mat,<br>Maddi and The Lucky Mat</p>
 </td></tr>
 <tr><td style="padding:16px 24px;border-top:2px solid ${c.linen};font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.5;color:${c.chocolate}">
-You're getting this because you joined the NYE waitlist at theluckymat.com. <a href="${optoutLink(email)}" style="color:${c.red}">Unsubscribe</a>
+You're getting this because you joined the NYE waitlist at theluckymat.com. <a href="${optoutLink(email)}" style="color:${c.red}">Unsubscribe</a><br>${esc(businessLine())}
 </td></tr>
 </table></td></tr></table></body></html>`;
 }
