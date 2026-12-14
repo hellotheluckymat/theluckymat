@@ -51,7 +51,7 @@ export default async function Nye({ searchParams }: { searchParams: Promise<{ co
             {showTickets && NYE.priceDollars !== null ? (
               <>
                 <strong>${NYE.priceDollars}</strong>
-                <span className="label">{left !== null && left <= 8 ? `${left} left` : "Tickets on sale"}</span>
+                <span className="label">Tickets on sale</span>
               </>
             ) : soldOut ? (
               <strong>Sold out</strong>
@@ -76,7 +76,7 @@ export default async function Nye({ searchParams }: { searchParams: Promise<{ co
                 {phase === "waitlist"
                   ? "Waitlist only until 5pm. Use the email you joined with. "
                   : ""}
-                {left} of {NYE.capacity} mats left. Once they&apos;re gone, they&apos;re gone.
+                Mats are limited. Once they&apos;re gone, they&apos;re gone.
               </p>
               <TicketForm
                 price={NYE.priceDollars}
