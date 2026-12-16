@@ -1,7 +1,7 @@
 import "server-only";
 import { colours } from "./brand";
 import { ready, sql } from "./db";
-import { NYE } from "./nye";
+import { NYE, nyeWhereLine } from "./nye";
 import { NYE_CODE, NYE_CODE_LINK, optoutLink, waitlistFrom } from "./waitlist-email";
 
 // "Tickets are on sale, your code still works" reminder, sent from /admin/reminder to waitlist
@@ -27,7 +27,7 @@ Gets you 50% off your ticket. Ends 11:59pm Wed 30 Dec.
 
 Event details:
 ${NYE.dateLabel}, ${NYE.time}
-45 minutes of mat Pilates with Maddi, then coffee or matcha, time to mingle and a gift bag for every mat. We'll share location details closer to the event.
+45 minutes of mat Pilates with Maddi, then coffee or matcha, time to mingle and a gift bag for every mat. ${nyeWhereLine()}
 
 Mats are going, so get in quick!
 
@@ -55,7 +55,7 @@ export function reminderHtml(name: string, email: string) {
 <div style="font-family:Courier New,monospace;font-size:26px;font-weight:bold;letter-spacing:2px">${NYE_CODE}</div>
 <div style="font-size:14px">Gets you 50% off your ticket. Ends 11:59pm Wed 30 Dec.</div>
 </td></tr></table>
-<p style="${p}"><strong>Event details</strong><br>${NYE.dateLabel}, ${NYE.time}<br>45 minutes of mat Pilates with Maddi, then coffee or matcha, time to mingle and a gift bag for every mat. We'll share location details closer to the event.</p>
+<p style="${p}"><strong>Event details</strong><br>${NYE.dateLabel}, ${NYE.time}<br>45 minutes of mat Pilates with Maddi, then coffee or matcha, time to mingle and a gift bag for every mat. ${nyeWhereLine()}</p>
 <p style="${p}">Mats are going, so get in quick!</p>
 <p style="${p}">See you on the mat,<br>The Lucky Mat</p>
 </td></tr>

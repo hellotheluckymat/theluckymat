@@ -121,7 +121,19 @@ export default async function Nye({ searchParams }: { searchParams: Promise<{ co
             <dt>When</dt>
             <dd>{NYE.dateLabel}{NYE.time ? ` · ${NYE.time}` : " · time drops to the waitlist first"}</dd>
             <dt>Where</dt>
-            <dd>{NYE.place ?? "To be announced. Waitlist hears first"}</dd>
+            <dd>
+              {NYE.place ? (
+                <>
+                  {NYE.place} ·{" "}
+                  <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${NYE.place} VIC 3016`)}`} target="_blank" rel="noopener noreferrer">
+                    Map
+                  </a>{" "}
+                  · free parking on site
+                </>
+              ) : (
+                "To be announced. Waitlist hears first"
+              )}
+            </dd>
             <dt>Price</dt>
             <dd>${NYE.priceDollars} · class, coffee or matcha, gift bag</dd>
             <dt>Mats</dt>

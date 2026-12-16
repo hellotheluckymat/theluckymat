@@ -20,7 +20,7 @@ Custom site, bookings, ticketing, payments and enquiries for The Lucky Mat (mobi
 
 - Prices are in `src/lib/offers.ts` and `src/lib/park.ts` (locked 4 Nov 2026). Not GST registered, so never show "+ GST".
 - Park: Sundays 8am from Sun 6 Dec 2026, $25 or $35 for two, 20 mats. No classes 20 Dec to 3 Jan, back Sun 10 Jan. Rain cancellations come back as credit.
-- Thu 31 Dec "Sweat out the year" event: tickets on sale by Thu 3 Dec. Time, place and price still to come.
+- Thu 31 Dec "Sweat out the year" event: 11am to 12:30pm at Little Ginger, 4/10 Akuna Dr, Williamstown North (`NYE.place` in `src/lib/nye.ts`), $40.
 
 ## Build slices
 

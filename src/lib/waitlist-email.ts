@@ -2,7 +2,7 @@ import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { ready, sql } from "./db";
 import { colours } from "./brand";
-import { NYE } from "./nye";
+import { NYE, nyeWhereLine } from "./nye";
 
 // The one-off "your code is in" email to the NYE waitlist, sent from /admin/email.
 export const NYE_CODE = "FRIENDSOFLUCKY";
@@ -58,7 +58,7 @@ Book with the email you joined the waitlist with so we know you're part of Club 
 
 Event details:
 ${NYE.dateLabel}, ${NYE.time}
-45 minutes of mat Pilates with Maddi, then coffee or matcha, time to mingle and a gift bag for every mat. We'll share location details closer to the event.
+45 minutes of mat Pilates with Maddi, then coffee or matcha, time to mingle and a gift bag for every mat. ${nyeWhereLine()}
 
 ${NYE.capacity} mats only, so get in quick!
 
@@ -88,7 +88,7 @@ export function codeEmailHtml(name: string, email: string) {
 <div style="font-size:14px">Gets you 50% off your ticket, pays to be part of the Club right?</div>
 </td></tr></table>
 <p style="${p}">Book with the email you joined the waitlist with so we know you're part of Club Lucky.</p>
-<p style="${p}"><strong>Event details</strong><br>${NYE.dateLabel}, ${NYE.time}<br>45 minutes of mat Pilates with Maddi, then coffee or matcha, time to mingle and a gift bag for every mat. We'll share location details closer to the event.</p>
+<p style="${p}"><strong>Event details</strong><br>${NYE.dateLabel}, ${NYE.time}<br>45 minutes of mat Pilates with Maddi, then coffee or matcha, time to mingle and a gift bag for every mat. ${nyeWhereLine()}</p>
 <p style="${p}">${NYE.capacity} mats only, so get in quick!</p>
 <p style="${p}">See you on the mat,<br>Maddi and The Lucky Mat</p>
 </td></tr>
