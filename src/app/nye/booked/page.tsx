@@ -43,6 +43,11 @@ export default async function NyeBooked({ searchParams }: { searchParams: Promis
         {nyeWhen()}
         {NYE.place ? ` · ${NYE.place}` : ""}
       </p>
+      {NYE.placeMapUrl && (
+        <p style={{ marginTop: 12 }}>
+          <a href={NYE.placeMapUrl} target="_blank" rel="noopener noreferrer">Open in Maps</a>
+        </p>
+      )}
       <p style={{ marginTop: 20, maxWidth: "34em" }}>
         {order.qty > 1 ? `${order.qty} mats saved under your name.` : "One mat saved with your name on it."} We&apos;ll text
         you the details the week before. Bring water and a layer. Stripe has emailed your receipt.
