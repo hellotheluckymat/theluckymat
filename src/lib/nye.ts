@@ -10,7 +10,9 @@ export const NYE = {
   dateLabel: "Thu 31 Dec",
   // Fill these in when they're locked. Tickets stay closed while price is null.
   time: "11am to 12:30pm" as string | null,
-  place: null as string | null, // e.g. "Altona foreshore"
+  place: "Little Ginger, 4/10 Akuna Dr, Williamstown North" as string | null, // Liam 16 Dec
+  placeMapUrl:
+    "https://www.google.com/maps/search/?api=1&query=Little+Ginger+4%2F10+Akuna+Dr+Williamstown+North+VIC+3016" as string | null,
   priceDollars: 40 as number | null, // Liam 3 Dec: $40 incl. class, coffee or matcha, gift bag ($20 with the waitlist code)
   capacity: 30,
   // What joining the waitlist gets you. Shown on /nye.
@@ -49,5 +51,9 @@ export const nyeWaitlistOpen = () => Boolean(process.env.DATABASE_URL);
 
 // Ticket sales close when class starts at 11am Melbourne time.
 export const nyeSalesClosed = (now = new Date()) => new Date(`${NYE.iso}T11:00:00+11:00`) < now;
+
+// One line for emails: where it is, or a promise to share it.
+export const nyePlaceLine = () =>
+  NYE.place ? `At ${NYE.place}.` : "We'll share location details closer to the event.";
 
 export const nyeWhen = () => [NYE.dateLabel, NYE.time].filter(Boolean).join(" · ");

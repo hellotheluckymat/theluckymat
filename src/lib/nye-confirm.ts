@@ -46,6 +46,7 @@ function lines(o: ConfirmOrder) {
       "A gift bag from our sponsors for every mat",
     ],
     where: NYE.place ? `Where: ${NYE.place}` : "Where: we'll send the location closer to the day.",
+    map: NYE.place && NYE.placeMapUrl ? NYE.placeMapUrl : null,
     bring: "Bring water and something you can move in. We bring everything else.",
     help: "Need to change something? Just reply to this email.",
   };
@@ -63,7 +64,7 @@ ${l.booking.join("\n")}
 HOW THE MORNING RUNS
 ${l.plan.join("\n")}
 
-${l.where}
+${l.where}${l.map ? `\nMap: ${l.map}` : ""}
 
 ${l.bring}
 
@@ -94,7 +95,7 @@ export function confirmHtml(o: ConfirmOrder) {
 </td></tr></table>
 <p style="${label}">How the morning runs</p>
 <p style="${p}">${list(l.plan)}</p>
-<p style="${p}">${esc(l.where)}</p>
+<p style="${p}">${esc(l.where)}${l.map ? `<br><a href="${esc(l.map)}" style="color:${c.red}">Open in Maps</a>` : ""}</p>
 <p style="${p}">${esc(l.bring)}</p>
 <p style="${p}">${esc(l.help)}</p>
 <p style="${p}">See you on the mat,<br>The Lucky Mat</p>
