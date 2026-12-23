@@ -8,6 +8,7 @@ export const SOURCE_DAYS = 30;
 export const HEARD = [
   ["ig-luckymat", "Instagram: The Lucky Mat"],
   ["ig-maddi", "Instagram: Move with Maddi"],
+  ["meta-ad", "Instagram or Facebook ad"],
   ["tiktok", "TikTok"],
   ["mate", "A mate told me"],
   ["google", "Google"],
