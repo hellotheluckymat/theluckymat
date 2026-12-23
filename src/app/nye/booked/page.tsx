@@ -4,6 +4,7 @@ import { NYE, nyeWhen } from "@/lib/nye";
 import { getNyeOrder } from "@/lib/nye-db";
 import { sessionIsPaid, settleNyeSession } from "@/lib/nye-settle";
 import { stripe } from "@/lib/stripe";
+import TrackPurchase from "../../TrackPurchase";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "You're in", robots: { index: false } };
@@ -37,6 +38,7 @@ export default async function NyeBooked({ searchParams }: { searchParams: Promis
   const paid = order.paid_cents ?? order.amount_cents;
   return (
     <section className="wrap" style={{ paddingTop: 56 }}>
+      <TrackPurchase id={order.id} cents={paid} qty={order.qty} name="NYE ticket" />
       <p className="label">{NYE.title} · New Year&apos;s Eve</p>
       <h1 className="display" style={{ fontSize: "clamp(48px,8vw,96px)", marginTop: 12 }}>You&apos;re in</h1>
       <p className="italic" style={{ fontSize: 30, color: "var(--red)", margin: "12px 0 0" }}>

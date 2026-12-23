@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useActionState, useEffect, useRef, useState } from "react";
 import { startNyeCheckout, type FormState } from "./actions";
 import FoundUs from "./FoundUs";
+import { track } from "@/lib/meta-pixel";
 import s from "./nye.module.css";
 
 export default function TicketForm({
@@ -24,8 +25,10 @@ export default function TicketForm({
   const v = state.values ?? {};
   const errRef = useRef<HTMLParagraphElement>(null);
   useEffect(() => {
-    if (state.url) window.location.assign(state.url);
-    else if (state.error) errRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (state.url) {
+      track("InitiateCheckout", { currency: "AUD", content_name: "NYE ticket" });
+      window.location.assign(state.url);
+    } else if (state.error) errRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
   }, [state]);
 
   return (

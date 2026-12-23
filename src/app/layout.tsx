@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import Attribution from "./Attribution";
+import MetaPixel from "./MetaPixel";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -16,6 +17,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en-AU">
       <body>
         <Attribution />
+        <MetaPixel />
         <header className="site-head">
           <div className="wrap">
             <Link href="/" aria-label="The Lucky Mat home">

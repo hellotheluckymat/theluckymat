@@ -19,6 +19,13 @@ export default function Privacy() {
           We also ask where you found us and, if you give it, your postcode. One small cookie remembers which link
           brought you to the site, for 30 days. It stays on this site and isn&apos;t shared with anyone.
         </p>
+        <p>
+          We also use the Meta pixel, a tool from the company behind Facebook and Instagram, to see which ads bring
+          people in. It uses Meta&apos;s cookies and tells Meta which of our pages you visited, whether you started or
+          finished a booking and what you paid, along with your IP address and browser details. We don&apos;t send Meta
+          your name, email, mobile or health answers. You can change how Meta uses this in your Facebook or Instagram
+          ad settings.
+        </p>
         <p className="label">Why</p>
         <p>
           To hold your spot, send you class details and changes, and run the class safely. If you join a waitlist, we
@@ -27,8 +34,8 @@ export default function Privacy() {
         </p>
         <p className="label">Who sees it</p>
         <p>
-          The Lucky Mat team, plus the services that run the site: Stripe (payments), Neon (our database) and Vercel
-          (hosting). Some of these store data outside Australia. We never sell your details.
+          The Lucky Mat team, plus the services that run the site: Stripe (payments), Neon (our database), Vercel
+          (hosting), Resend (emails) and Meta (ad tracking, as above). Some of these store data outside Australia. We never sell your details.
         </p>
         <p className="label">Your choices</p>
         <p>

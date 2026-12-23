@@ -57,6 +57,8 @@ Custom site, bookings, ticketing, payments and enquiries for The Lucky Mat (mobi
 ## Marketing data (4 Dec 2026)
 
 - Short links in `next.config.ts` (`/lucky`, `/maddi`, `/lucky-story`, `/maddi-story`, `/tiktok`) redirect to `/nye` with UTMs. `<Attribution />` in the layout saves the last tracked link in the `lm_src` cookie (30 days); waitlist and ticket rows store it plus "Where did you find us?" and postcode (`src/lib/attribution.ts`). `/admin` shows counts by link, answer and postcode.
+- Meta pixel: ID in `src/lib/meta-pixel.ts` (empty = off). `<MetaPixel />` sends PageView except on `/admin` and `/unsubscribe`, `TicketForm` sends InitiateCheckout, `<TrackPurchase />` sends Purchase from the NYE and park booked pages. Automatic form tracking is off because our forms ask about health. Keep `/privacy` in step with it.
+- Paid ads use `utm_source=meta-ad&utm_medium=paid&utm_campaign=<event>&utm_content=<ad>`, so `/admin` counts tickets per ad without the pixel.
 - Daily 9am Melbourne: Vercel cron (`vercel.json`, 22:00 and 23:00 UTC, the route only runs at Melbourne hour 9) hits `/api/cron/daily`, saves a `daily_stats` row and emails the rundown via Resend. `/admin/rundown` sends it now; `/admin/daily.csv` is the history.
 
 ## Environment variables (set in Vercel, never commit)

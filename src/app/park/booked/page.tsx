@@ -4,6 +4,7 @@ import { getBooking, markPaid } from "@/lib/bookings";
 import { ready, sql } from "@/lib/db";
 import { longDate } from "@/lib/park";
 import { stripe } from "@/lib/stripe";
+import TrackPurchase from "../../TrackPurchase";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "You're booked", robots: { index: false } };
@@ -43,6 +44,7 @@ export default async function Booked({ searchParams }: { searchParams: Promise<{
 
   return (
     <section className="wrap" style={{ paddingTop: 56 }}>
+      <TrackPurchase id={booking.id} cents={booking.amount_cents} qty={booking.spots} name="Pilates in the Park" />
       <p className="label">Pilates in the Park · 8am</p>
       <h1 className="display" style={{ fontSize: "clamp(48px,8vw,96px)", marginTop: 12 }}>You&apos;re in</h1>
       <p className="italic" style={{ fontSize: 30, color: "var(--red)", margin: "12px 0 0" }}>
