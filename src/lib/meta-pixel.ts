@@ -1,6 +1,6 @@
 // Meta (Facebook and Instagram) pixel. The ID is public, it shows in every page that loads it.
 // Empty means off: nothing loads and nothing is sent.
-export const META_PIXEL_ID = "";
+export const META_PIXEL_ID = "1943448159979179";
 
 type Fbq = {
   (...args: unknown[]): void;
