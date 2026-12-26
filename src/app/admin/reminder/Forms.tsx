@@ -27,7 +27,7 @@ export default function Forms({ testTo, toGo, canSend }: { testTo: string; toGo:
           <>
             <p>
               Goes to {toGo} {toGo === 1 ? "person" : "people"} on the waitlist with no paid ticket. Each address only
-              ever gets it once. Type SEND to confirm.
+              gets this round once. Type SEND to confirm.
             </p>
             <input name="confirm" autoComplete="off" placeholder="SEND" />
             <button className="btn" disabled={sending}>{sending ? "Sending" : `Email ${toGo} now`}</button>

@@ -88,6 +88,16 @@ export function ready() {
           resend_id  text,
           sent_at    timestamptz NOT NULL DEFAULT now()
         )`;
+      // One row per address per reminder round (added 26 Dec 2026). Round 1 lives in
+      // nye_reminder_emails above; later rounds go here so each round reaches everyone once.
+      await q`
+        CREATE TABLE IF NOT EXISTS nye_reminder_rounds (
+          round      text NOT NULL,
+          email      text NOT NULL,
+          resend_id  text,
+          sent_at    timestamptz NOT NULL DEFAULT now(),
+          PRIMARY KEY (round, email)
+        )`;
       // When the booking confirmation email went out (added 9 Dec 2026). See src/lib/nye-confirm.ts.
       await q`ALTER TABLE nye_tickets ADD COLUMN IF NOT EXISTS confirm_sent_at timestamptz`;
       // One row per Melbourne day, written by the 9am cron (src/app/api/cron/daily).
