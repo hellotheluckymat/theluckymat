@@ -13,8 +13,8 @@ export const REMINDER_ROUND = "under-a-week"; // 26 Dec 2026
 
 export const REMINDER_SUBJECT = `Under a week to go: your Club Lucky mat is waiting`;
 
-// Gift bag sponsors named in the email (confirmed by Liam).
-export const NYE_SPONSORS = ["Health Lab", "Funday"];
+// Gift bag sponsors named in the email (Liam, 21 Dec).
+export const NYE_SPONSORS = ["Move Active", "The Health Lab", "Kozzi Hydration", "FUNDAY Sweets"];
 
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
